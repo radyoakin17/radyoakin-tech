@@ -4,30 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Radyo Akın Tech | Profesyonel Ses &amp; Akustik Laboratuvarı</title>
-<meta name="description" content="Prod. Radyo Akın Ses Mühendisliği Laboratuvarı - 20Hz-20kHz Frekans Jeneratörü, Pembe Gürültü, Faz Testi, FFT Spektrum Analizörü ve BPM Delay Hesaplayıcı.">
+<meta name="description" content="Prod. Radyo Akın Ses Mühendisliği Laboratuvarı - 20Hz-20kHz Frekans Jeneratörü, 3-Bant EQ, Canlı Mikrofon dB Ölçer, Makam Hz Referansı ve BPM Delay Hesaplayıcı.">
 <meta name="theme-color" content="#04070d">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;scroll-behavior:smooth}
 body{background:#04070d;background-image:radial-gradient(circle at 12% 18%,rgba(0,210,255,.14),transparent 42%),radial-gradient(circle at 88% 82%,rgba(123,44,191,.18),transparent 45%);color:#eef4fa;min-height:100vh;line-height:1.6}
 nav{position:sticky;top:0;z-index:100;background:rgba(4,7,13,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,210,255,.18);padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none;letter-spacing:.5px}.logo span{color:#00d2ff}
-.nav-links{display:flex;gap:18px;align-items:center}.nav-links a{color:#9eb6cc;text-decoration:none;font-size:.9rem;font-weight:600;transition:.2s}.nav-links a:hover{color:#00d2ff}
+.nav-links{display:flex;gap:16px;align-items:center}.nav-links a{color:#9eb6cc;text-decoration:none;font-size:.88rem;font-weight:600;transition:.2s}.nav-links a:hover{color:#00d2ff}
 .mbtn{display:none;background:rgba(0,210,255,.12);border:1px solid rgba(0,210,255,.35);color:#fff;font-size:1.2rem;padding:4px 10px;border-radius:8px;cursor:pointer}
 
-.hero{max-width:1020px;margin:0 auto;padding:50px 20px 30px;text-align:center}
+.hero{max-width:1040px;margin:0 auto;padding:50px 20px 30px;text-align:center}
 .badge{display:inline-block;background:linear-gradient(90deg,#00d2ff,#3a7bd5);color:#03060c;padding:5px 16px;border-radius:50px;font-size:.78rem;font-weight:800;letter-spacing:.6px;margin-bottom:14px}
-h1{font-size:2.45rem;font-weight:800;margin-bottom:10px}.hero p{color:#95adc2;max-width:660px;margin:0 auto 22px;font-size:.98rem}
+h1{font-size:2.45rem;font-weight:800;margin-bottom:10px}.hero p{color:#95adc2;max-width:680px;margin:0 auto 22px;font-size:.98rem}
 .btn{text-decoration:none;color:#fff;padding:11px 22px;border-radius:11px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;transition:.2s}
 .btn-p{background:linear-gradient(90deg,#00d2ff,#0072ff);box-shadow:0 6px 20px rgba(0,210,255,.25)}.btn-s{background:rgba(255,255,255,.06);border:1px solid rgba(0,210,255,.28)}.btn:hover{transform:translateY(-2px)}
 
-section{max-width:1020px;margin:0 auto;padding:30px 20px}
+section{max-width:1040px;margin:0 auto;padding:28px 20px}
 .stitle{font-size:1.6rem;margin-bottom:6px;text-align:center}.sdesc{color:#88a2b8;text-align:center;margin-bottom:20px;font-size:.93rem}
 .box{background:rgba(10,16,28,.72);border:1px solid rgba(0,210,255,.22);border-radius:20px;padding:22px;box-shadow:0 12px 35px rgba(0,0,0,.45)}
 
 /* Spektrum Analizörü */
 .spec-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
-.hz-readout{font-family:monospace;font-size:1.35rem;font-weight:800;color:#00d2ff;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.3);padding:4px 14px;border-radius:9px}
-canvas{width:100%;height:170px;background:#020408;border-radius:13px;border:1px solid rgba(0,210,255,.2);margin-bottom:16px;display:block}
+.hz-readout{font-family:monospace;font-size:1.25rem;font-weight:800;color:#00d2ff;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.3);padding:5px 14px;border-radius:9px}
+canvas{width:100%;height:165px;background:#020408;border-radius:13px;border:1px solid rgba(0,210,255,.2);margin-bottom:16px;display:block}
 
 /* Kontrol Barları */
 .ctrl-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -36,11 +36,16 @@ canvas{width:100%;height:170px;background:#020408;border-radius:13px;border:1px 
 .tbtn.active,.tbtn:hover{background:rgba(0,210,255,.22);border-color:#00d2ff;color:#fff}
 .tbtn.warn.active{background:rgba(255,42,95,.25);border-color:#ff2a5f;color:#ff85a2}
 
-/* Sürekli Frekans & Ses Seviyesi Slider */
-.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.07);padding:14px;border-radius:14px;margin-bottom:16px;text-align:left}
-.sgroup label{display:flex;justify-content:space-between;font-size:.83rem;font-weight:700;color:#b8cde0;margin-bottom:6px}
+/* Sürekli Frekans, Gain & 3-Bant EQ Slider */
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.07);padding:14px;border-radius:14px;margin-bottom:16px;text-align:left}
+.sgroup label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:#b8cde0;margin-bottom:6px}
 .sgroup label span{color:#00d2ff;font-family:monospace}
 .sgroup input[type="range"]{width:100%;accent-color:#00d2ff;cursor:pointer}
+
+.eq-box{background:rgba(0,210,255,.04);border:1px solid rgba(0,210,255,.18);border-radius:14px;padding:14px;margin-bottom:16px}
+.eq-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.eq-head strong{font-size:.88rem;color:#00d2ff;letter-spacing:.4px}
+.eq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 
 /* Hazır Frekans Butonları */
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
@@ -50,9 +55,25 @@ canvas{width:100%;height:170px;background:#020408;border-radius:13px;border:1px 
 .fbtn.stop-btn{border-color:#ff2a5f;background:rgba(255,42,95,.12)}.fbtn.stop-btn:hover{background:#ff2a5f;color:#fff}
 .fbtn.sweep-on{background:linear-gradient(90deg,#7b2cbf,#00d2ff);color:#fff;border-color:#fff}
 
+/* Mikrofon & Desibel Ölçer */
+.mic-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px;text-align:center}
+.mstat{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px}
+.mstat small{display:block;font-size:.74rem;color:#8fa8bd;font-weight:700;text-transform:uppercase}
+.mstat strong{display:block;font-size:1.45rem;color:#00d2ff;font-family:monospace;margin-top:2px}
+.db-meter{width:100%;height:14px;background:#020408;border-radius:20px;border:1px solid rgba(0,210,255,.25);overflow:hidden;margin-bottom:14px}
+.db-fill{height:100%;width:0%;background:linear-gradient(90deg,#00b894,#00d2ff,#ff2a5f);transition:width .08s ease}
+
+/* Makam & Nota Frekans Referansı */
+.note-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:12px}
+.nbox{background:#0c1526;border:1px solid rgba(0,210,255,.28);border-bottom:3px solid #00d2ff;border-radius:11px;padding:14px 6px;text-align:center;cursor:pointer;transition:.12s;user-select:none}
+.nbox:hover,.nbox.hit{background:#00d2ff;color:#03060c;transform:translateY(2px)}
+.nbox strong{display:block;font-size:1rem}
+.nbox span{display:block;font-size:.74rem;font-family:monospace;color:#00d2ff;margin-top:4px}
+.nbox:hover span,.nbox.hit span{color:#03060c;font-weight:700}
+
 /* Kulak & İşitme Testi */
 .ear-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
-.ear-res{margin-top:14px;padding:12px;border-radius:11px;background:rgba(0,210,255,.08);border:1px solid rgba(0,210,255,.25);font-size:.9rem;color:#cfe6fa;min-height:46px;display:flex;align-items:center;justify-content:center}
+.ear-res{margin-top:14px;padding:12px;border-radius:11px;background:rgba(0,210,255,.08);border:1px solid rgba(0,210,255,.25);font-size:.9rem;color:#cfe6fa;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center}
 
 /* BPM & Stüdyo Delay Hesaplayıcı */
 .bpm-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:center}
@@ -69,12 +90,13 @@ canvas{width:100%;height:170px;background:#020408;border-radius:13px;border:1px 
 .delay-table td strong{color:#fff;font-family:monospace;font-size:.95rem}
 
 footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255,.07);color:#5c7080;font-size:.86rem;margin-top:35px}
-@media(max-width:720px){
+@media(max-width:740px){
   h1{font-size:1.95rem}
   .mbtn{display:block}
   .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(4,7,13,.98);border-bottom:1px solid rgba(0,210,255,.25);flex-direction:column;padding:16px 5%;gap:12px}
   .nav-links.open{display:flex}
   .bpm-layout{grid-template-columns:1fr}
+  .note-grid{grid-template-columns:repeat(4,1fr)}
 }
 </style>
 </head>
@@ -83,24 +105,26 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255
 <a href="#" class="logo">RADYO AKIN <span>TECH</span></a>
 <button class="mbtn" id="mBtn" aria-label="Menü">☰</button>
 <div class="nav-links" id="nLinks">
-<a href="#lab">Frekans &amp; Faz Lab</a>
+<a href="#lab">Sinyal &amp; EQ Lab</a>
+<a href="#mic">Mikrofon &amp; dB</a>
+<a href="#makam">Makam Hz Tablosu</a>
 <a href="#kulak">İşitme Testi</a>
-<a href="#bpm">BPM &amp; Delay Hesaplayıcı</a>
+<a href="#bpm">BPM &amp; Delay</a>
 <a href="https://radyoakin.studio">Stüdyo Portalı ↗</a>
 </div>
 </nav>
 
 <div class="hero">
 <span class="badge">SES MÜHENDİSLİĞİ &amp; AKUSTİK LABORATUVARI</span>
-<h1>PROFESYONEL FREKANS &amp; SİNYAL TESTİ</h1>
-<p>Stüdyo monitörlerinizi, kulaklıklarınızı ve bas sistemlerinizi 20 Hz – 20 kHz sinyal jeneratörü, pembe gürültü (Pink Noise), faz kontrolü ve milisaniye bazlı BPM Delay hesaplayıcı ile kalibre edin.</p>
+<h1>PROFESYONEL FREKANS, EQ &amp; SİNYAL LAB</h1>
+<p>Stüdyo monitörlerinizi, kulaklıklarınızı ve bas sistemlerinizi 20 Hz – 20 kHz sinyal jeneratörü, 3-Bant EQ simülatörü, canlı mikrofon dB ölçer ve makam frekans referansıyla kalibre edin.</p>
 <a href="https://radyoakin.studio" class="btn btn-p">🎧 Ana Stüdyo Portalı (radyoakin.studio)</a>
 </div>
 
-<!-- 1. BÖLÜM: FREKANS JENERATÖRÜ, FAZ & SPEKTRUM ANALİZÖRÜ -->
+<!-- 1. BÖLÜM: FREKANS JENERATÖRÜ, 3-BANT EQ, FAZ & SPEKTRUM ANALİZÖRÜ -->
 <section id="lab">
-<h2 class="stitle">🎛️ Sinyal Jeneratörü &amp; Canlı Spektrum Analizörü</h2>
-<p class="sdesc">Dalga formunu, stereo kanalını ve faz açısını seçerek ses sisteminizin tepkisini ölçün.</p>
+<h2 class="stitle">🎛️ Sinyal Jeneratörü, 3-Bant EQ &amp; Spektrum Analizörü</h2>
+<p class="sdesc">Dalga formunu, stereo kanalını, faz açısını ve EQ bantlarını ayarlayarak ses sisteminizin tepkisini ölçün.</p>
 <div class="box">
 
   <div class="spec-head">
@@ -143,6 +167,28 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255
     </div>
   </div>
 
+  <!-- 3-Bant Ekolayzır (EQ) Test Simülatörü -->
+  <div class="eq-box">
+    <div class="eq-head">
+      <strong>🎚️ 3-BANT STÜDYO EKOLAYZIR (EQ) SİMÜLATÖRÜ (Pink Noise ile test önerilir)</strong>
+      <button class="tbtn" onclick="eqSifirla()">EQ Sıfırla (0 dB)</button>
+    </div>
+    <div class="eq-grid">
+      <div class="sgroup">
+        <label>Sub-Bass (60 Hz) <span id="eqLowVal">0 dB</span></label>
+        <input type="range" id="eqLow" min="-15" max="15" value="0" oninput="eqAyarla('low',this.value)">
+      </div>
+      <div class="sgroup">
+        <label>Mid / Vokal (1.000 Hz) <span id="eqMidVal">0 dB</span></label>
+        <input type="range" id="eqMid" min="-15" max="15" value="0" oninput="eqAyarla('mid',this.value)">
+      </div>
+      <div class="sgroup">
+        <label>Tiz / Hava (8.000 Hz) <span id="eqHighVal">0 dB</span></label>
+        <input type="range" id="eqHigh" min="-15" max="15" value="0" oninput="eqAyarla('high',this.value)">
+      </div>
+    </div>
+  </div>
+
   <!-- Hızlı Referans Frekansları -->
   <div class="fgrid">
     <button class="fbtn" onclick="frekansCal(28,this)">28 Hz<span>Ultra Sub-Bass</span></button>
@@ -157,7 +203,45 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255
 </div>
 </section>
 
-<!-- 2. BÖLÜM: KULAK & EKİPMAN ÜST FREKANS TESTİ -->
+<!-- 2. BÖLÜM: CANLI MİKROFON SPEKTRUM & DESİBEL (dB) ÖLÇER -->
+<section id="mic">
+<h2 class="stitle">🎙️ Canlı Mikrofon Spektrum &amp; Ortam Gürültüsü (dB) Ölçer</h2>
+<p class="sdesc">Mikrofonunuzu aktif ederek odanızdaki ortam ses seviyesini (dB) ve konuştuğunuz/çaldığınız enstrümanın baskın frekansını ölçün.</p>
+<div class="box">
+  <div class="mic-stats">
+    <div class="mstat"><small>Anlık Seviye</small><strong id="micDbVal">-- dB</strong></div>
+    <div class="mstat"><small>En Yüksek (Peak)</small><strong id="micPeakVal">-- dB</strong></div>
+    <div class="mstat"><small>Baskın Frekans</small><strong id="micHzVal">-- Hz</strong></div>
+    <div class="mstat"><small>Ortam Durumu</small><strong id="micStatusVal" style="font-size:1.05rem">Hazır</strong></div>
+  </div>
+
+  <div class="db-meter"><div class="db-fill" id="dbFill"></div></div>
+  <canvas id="micCv"></canvas>
+
+  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-p" id="micToggleBtn" onclick="mikrofonToggle()">🎙️ Mikrofonu Başlat</button>
+    <button class="btn btn-s" onclick="micPeakSifirla()">Peak Sıfırla</button>
+  </div>
+</div>
+</section>
+
+<!-- 3. BÖLÜM: MAKAM & NOTA FREKANS REFERANS TABLOSU -->
+<section id="makam">
+<h2 class="stitle">🎹 Makam &amp; Nota Frekans (Hz) Referans Tablosu</h2>
+<p class="sdesc">Autotune, vokal düzeltme ve melodi yazımı için makam dizisindeki her notanın tam Hertz (Hz) değerini görün ve dinleyin.</p>
+<div class="box">
+  <div class="ctrl-row">
+    <span class="clabel">Makam Seçin:</span>
+    <button class="tbtn active" onclick="makamTabloSec('hicaz',this)">🌙 Hicaz Dizisi</button>
+    <button class="tbtn" onclick="makamTabloSec('kurdi',this)">🥀 Kürdi Dizisi</button>
+    <button class="tbtn" onclick="makamTabloSec('nihavend',this)">✨ Nihavend Dizisi</button>
+    <button class="tbtn warn" onclick="sesDurdur()">⏹ Sesi Kes</button>
+  </div>
+  <div class="note-grid" id="noteGrid"></div>
+</div>
+</section>
+
+<!-- 4. BÖLÜM: KULAK & EKİPMAN ÜST FREKANS TESTİ -->
 <section id="kulak">
 <h2 class="stitle">🎧 Kulaklık &amp; İşitme Aralığı Testi</h2>
 <p class="sdesc">Sırasıyla yüksek frekanslara tıklayın; duyabildiğiniz en yüksek değer hem kulaklığınızın hem de işitme sınırınızı gösterir.</p>
@@ -174,7 +258,7 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255
 </div>
 </section>
 
-<!-- 3. BÖLÜM: CANLI BPM & STÜDYO DELAY / REVERB HESAPLAYICI -->
+<!-- 5. BÖLÜM: CANLI BPM & STÜDYO DELAY / REVERB HESAPLAYICI -->
 <section id="bpm">
 <h2 class="stitle">⏱️ Canlı BPM Ölçer &amp; Stüdyo Delay Hesaplayıcı</h2>
 <p class="sdesc">Ritme göre dokunun (veya Boşluk tuşuna basın) ya da BPM girerek miksaj için milisaniye sürelerini görün.</p>
@@ -211,6 +295,8 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255
 
 <script>
 var actx = null, osc = null, noiseNode = null, gainNode = null, panNode = null, phaseNode = null, analyser = null;
+var eqLowFilter = null, eqMidFilter = null, eqHighFilter = null;
+var eqValues = {low:0, mid:0, high:0};
 var anim = null, sweepAnim = null;
 var aktifWave = "sine";
 var aktifPan = 0;
@@ -219,10 +305,13 @@ var aktifVis = "wave";
 var aktifVol = 0.25;
 
 var cv = document.getElementById("cv"), c = cv.getContext("2d");
+var micCv = document.getElementById("micCv"), micC = micCv.getContext("2d");
 
 function canvasBoyutla(){
   cv.width = cv.offsetWidth || 700;
-  cv.height = cv.offsetHeight || 170;
+  cv.height = cv.offsetHeight || 165;
+  micCv.width = micCv.offsetWidth || 700;
+  micCv.height = micCv.offsetHeight || 165;
 }
 window.addEventListener("resize", canvasBoyutla);
 canvasBoyutla();
@@ -253,6 +342,24 @@ function aktifKaynakDurdur(){
 
 function zincirKur(kaynak){
   var t = actx.currentTime;
+
+  // 3-Bant EQ Filtreleri
+  eqLowFilter = actx.createBiquadFilter();
+  eqLowFilter.type = "lowshelf";
+  eqLowFilter.frequency.setValueAtTime(60, t);
+  eqLowFilter.gain.setValueAtTime(eqValues.low, t);
+
+  eqMidFilter = actx.createBiquadFilter();
+  eqMidFilter.type = "peaking";
+  eqMidFilter.frequency.setValueAtTime(1000, t);
+  eqMidFilter.Q.setValueAtTime(1.0, t);
+  eqMidFilter.gain.setValueAtTime(eqValues.mid, t);
+
+  eqHighFilter = actx.createBiquadFilter();
+  eqHighFilter.type = "highshelf";
+  eqHighFilter.frequency.setValueAtTime(8000, t);
+  eqHighFilter.gain.setValueAtTime(eqValues.high, t);
+
   gainNode = actx.createGain();
   gainNode.gain.setValueAtTime(0.001, t);
   gainNode.gain.linearRampToValueAtTime(aktifVol, t + 0.04);
@@ -263,7 +370,10 @@ function zincirKur(kaynak){
   analyser = actx.createAnalyser();
   analyser.fftSize = 1024;
 
-  kaynak.connect(gainNode);
+  kaynak.connect(eqLowFilter);
+  eqLowFilter.connect(eqMidFilter);
+  eqMidFilter.connect(eqHighFilter);
+  eqHighFilter.connect(gainNode);
   gainNode.connect(phaseNode);
 
   if(actx.createStereoPanner){
@@ -276,6 +386,30 @@ function zincirKur(kaynak){
   }
   analyser.connect(actx.destination);
   if(!anim) ciz();
+}
+
+function eqAyarla(band, val){
+  var db = parseFloat(val);
+  eqValues[band] = db;
+  var etiket = (db > 0 ? "+" : "") + db + " dB";
+  if(band === "low"){
+    document.getElementById("eqLowVal").innerText = etiket;
+    if(eqLowFilter && actx) eqLowFilter.gain.setValueAtTime(db, actx.currentTime);
+  }else if(band === "mid"){
+    document.getElementById("eqMidVal").innerText = etiket;
+    if(eqMidFilter && actx) eqMidFilter.gain.setValueAtTime(db, actx.currentTime);
+  }else{
+    document.getElementById("eqHighVal").innerText = etiket;
+    if(eqHighFilter && actx) eqHighFilter.gain.setValueAtTime(db, actx.currentTime);
+  }
+}
+
+function eqSifirla(){
+  ["low","mid","high"].forEach(function(b){
+    var id = b === "low" ? "eqLow" : (b === "mid" ? "eqMid" : "eqHigh");
+    document.getElementById(id).value = 0;
+    eqAyarla(b, 0);
+  });
 }
 
 function frekansCal(hz, el){
@@ -294,7 +428,7 @@ function frekansCal(hz, el){
   osc.start();
 
   document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.remove("on"); });
-  if(el) el.classList.add("on");
+  if(el && el.classList.contains("fbtn")) el.classList.add("on");
 }
 
 function sliderFrekans(val){
@@ -334,7 +468,7 @@ function pinkNoiseCal(el){
   zincirKur(noiseNode);
   noiseNode.start();
 
-  document.getElementById("hzDisplay").innerText = "PINK NOISE (KALİBRASYON)";
+  document.getElementById("hzDisplay").innerText = "PINK NOISE (3-BANT EQ & KALİBRASYON)";
   document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.remove("on"); });
   document.querySelectorAll(".ctrl-row .tbtn").forEach(function(b){ b.classList.remove("active"); });
   if(el) el.classList.add("active");
@@ -360,10 +494,7 @@ function sweepBaslat(){
   function takip(){
     if(!osc) return;
     var gecen = actx.currentTime - baslangic;
-    if(gecen >= sure){
-      sesDurdur();
-      return;
-    }
+    if(gecen >= sure){ sesDurdur(); return; }
     var anlikHz = Math.round(startHz * Math.pow(endHz / startHz, gecen / sure));
     document.getElementById("hzDisplay").innerText = "SWEEP: " + anlikHz.toLocaleString("tr-TR") + " Hz";
     document.getElementById("hzSlider").value = anlikHz;
@@ -385,6 +516,7 @@ function sesDurdur(){
     aktifKaynakDurdur();
     if(anim){ cancelAnimationFrame(anim); anim = null; }
     document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.remove("on"); });
+    document.querySelectorAll(".nbox").forEach(function(b){ b.classList.remove("hit"); });
     document.getElementById("hzDisplay").innerText = "BEKLEMEDE (0 Hz)";
     c.clearRect(0, 0, cv.width, cv.height);
   }, 45);
@@ -438,7 +570,6 @@ function ciz(){
   c.fillStyle = "#020408";
   c.fillRect(0, 0, cv.width, cv.height);
 
-  // Arka plan ızgara çizgileri
   c.strokeStyle = "rgba(0,210,255,0.07)";
   c.lineWidth = 1;
   c.beginPath();
@@ -475,6 +606,130 @@ function ciz(){
     }
   }
 }
+
+/* ==========================================
+   CANLI MİKROFON SPEKTRUM & DESİBEL (dB) ÖLÇER
+   ========================================== */
+var micStream = null, micAnalyser = null, micAnim = null, micPeak = 0;
+
+function micPeakSifirla(){
+  micPeak = 0;
+  document.getElementById("micPeakVal").innerText = "-- dB";
+}
+
+async function mikrofonToggle(){
+  var btn = document.getElementById("micToggleBtn");
+  if(micStream){
+    micStream.getTracks().forEach(function(tr){ tr.stop(); });
+    micStream = null;
+    if(micAnim) cancelAnimationFrame(micAnim);
+    btn.innerText = "🎙️ Mikrofonu Başlat";
+    document.getElementById("micStatusVal").innerText = "Durduruldu";
+    document.getElementById("dbFill").style.width = "0%";
+    micC.clearRect(0, 0, micCv.width, micCv.height);
+    return;
+  }
+
+  try{
+    sesMotoruHazirla();
+    micStream = await navigator.mediaDevices.getUserMedia({audio:true});
+    var src = actx.createMediaStreamSource(micStream);
+    micAnalyser = actx.createAnalyser();
+    micAnalyser.fftSize = 2048;
+    src.connect(micAnalyser);
+
+    btn.innerText = "⏹ Mikrofonu Durdur";
+    document.getElementById("micStatusVal").innerText = "Canlı Ölçüm";
+    micOlcumDongusu();
+  }catch(err){
+    alert("Mikrofon izni verilmedi veya cihazda mikrofon bulunamadı.");
+  }
+}
+
+function micOlcumDongusu(){
+  micAnim = requestAnimationFrame(micOlcumDongusu);
+  if(!micAnalyser) return;
+
+  var timeData = new Uint8Array(micAnalyser.fftSize);
+  micAnalyser.getByteTimeDomainData(timeData);
+
+  var sum = 0;
+  for(var i = 0; i < timeData.length; i++){
+    var norm = (timeData[i] - 128) / 128;
+    sum += norm * norm;
+  }
+  var rms = Math.sqrt(sum / timeData.length);
+  var db = Math.max(30, Math.min(115, Math.round(20 * Math.log10(rms + 0.0001) + 95)));
+
+  if(db > micPeak) micPeak = db;
+  document.getElementById("micDbVal").innerText = db + " dB";
+  document.getElementById("micPeakVal").innerText = micPeak + " dB";
+  document.getElementById("dbFill").style.width = Math.min(100, Math.max(5, ((db - 30) / 80) * 100)) + "%";
+
+  var durum = db < 45 ? "Sessiz Oda" : (db < 68 ? "Normal Konuşma" : (db < 85 ? "Yüksek Müzik" : "Çok Yüksek!"));
+  document.getElementById("micStatusVal").innerText = durum;
+
+  // Baskın frekans ve spektrum çizimi
+  var freqData = new Uint8Array(micAnalyser.frequencyBinCount);
+  micAnalyser.getByteFrequencyData(freqData);
+
+  var maxVal = 0, maxIdx = 0;
+  for(var k = 2; k < freqData.length / 2; k++){
+    if(freqData[k] > maxVal){ maxVal = freqData[k]; maxIdx = k; }
+  }
+  var domHz = maxVal > 30 ? Math.round(maxIdx * (actx.sampleRate / micAnalyser.fftSize)) : 0;
+  document.getElementById("micHzVal").innerText = domHz > 0 ? domHz + " Hz" : "-- Hz";
+
+  micC.fillStyle = "#020408";
+  micC.fillRect(0, 0, micCv.width, micCv.height);
+  var bars = 72;
+  var bw = (micCv.width / bars) - 2;
+  for(var b = 0; b < bars; b++){
+    var v = freqData[b * 3];
+    var bh = (v / 255) * (micCv.height - 10);
+    micC.fillStyle = v > 190 ? "#ff2a5f" : "#00d2ff";
+    micC.fillRect(b * (bw + 2), micCv.height - bh, bw, bh);
+  }
+}
+
+/* ==========================================
+   MAKAM & NOTA FREKANS (Hz) REFERANS TABLOSU
+   ========================================== */
+var makamDizileri = {
+  hicaz:[
+    {ad:"La (A3)",f:220.00},{ad:"Sib (Bb3)",f:233.08},{ad:"Do# (C#4)",f:277.18},{ad:"Re (D4)",f:293.66},
+    {ad:"Mi (E4)",f:329.63},{ad:"Fa (F4)",f:349.23},{ad:"Sol (G4)",f:392.00},{ad:"La (A4)",f:440.00}
+  ],
+  kurdi:[
+    {ad:"La (A3)",f:220.00},{ad:"Sib (Bb3)",f:233.08},{ad:"Do (C4)",f:261.63},{ad:"Re (D4)",f:293.66},
+    {ad:"Mi (E4)",f:329.63},{ad:"Fa (F4)",f:349.23},{ad:"Sol (G4)",f:392.00},{ad:"La (A4)",f:440.00}
+  ],
+  nihavend:[
+    {ad:"La (A3)",f:220.00},{ad:"Si (B3)",f:246.94},{ad:"Do (C4)",f:261.63},{ad:"Re (D4)",f:293.66},
+    {ad:"Mi (E4)",f:329.63},{ad:"Fa (F4)",f:349.23},{ad:"Sol# (G#4)",f:415.30},{ad:"La (A4)",f:440.00}
+  ]
+};
+
+function makamTabloSec(tip, el){
+  if(el){
+    el.parentElement.querySelectorAll(".tbtn:not(.warn)").forEach(function(b){ b.classList.remove("active"); });
+    el.classList.add("active");
+  }
+  var grid = document.getElementById("noteGrid");
+  grid.innerHTML = "";
+  makamDizileri[tip].forEach(function(n){
+    var div = document.createElement("div");
+    div.className = "nbox";
+    div.innerHTML = "<strong>" + n.ad + "</strong><span>" + n.f.toFixed(2) + " Hz</span>";
+    div.onclick = function(){
+      document.querySelectorAll(".nbox").forEach(function(x){ x.classList.remove("hit"); });
+      div.classList.add("hit");
+      frekansCal(n.f, null);
+    };
+    grid.appendChild(div);
+  });
+}
+makamTabloSec("hicaz", null);
 
 /* ==========================================
    BPM & STÜDYO DELAY / REVERB HESAPLAYICI
