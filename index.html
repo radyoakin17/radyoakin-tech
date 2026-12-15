@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Radyo Akın Tech | Profesyonel Ses &amp; Akustik Laboratuvarı</title>
-<meta name="description" content="Prod. Radyo Akın Ses Mühendisliği Laboratuvarı - 20Hz-20kHz Frekans Jeneratörü, 3-Bant EQ, Canlı Mikrofon dB Ölçer, Makam Hz Referansı ve BPM Delay Hesaplayıcı.">
+<meta name="description" content="Prod. Radyo Akın Ses Mühendisliği Laboratuvarı - 20Hz-20kHz Frekans Jeneratörü, 3-Bant EQ, Canlı Mikrofon dB Ölçer, Makam Hz Referansı, BPM Delay ve otomatik BPM/ton analizörü.">
 <meta name="theme-color" content="#04070d">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;scroll-behavior:smooth}
@@ -84,6 +84,26 @@ canvas{width:100%;height:165px;background:#020408;border-radius:13px;border:1px 
 .tap-btn{background:linear-gradient(135deg,#00d2ff,#7b2cbf);color:#fff;font-size:1.05rem;font-weight:800;padding:16px 28px;border-radius:14px;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,210,255,.28);transition:.1s;width:100%}
 .tap-btn:active{transform:scale(.95)}
 
+/* Ses Dosyası BPM & Ton Analizörü */
+.audio-drop{border:2px dashed rgba(0,210,255,.4);border-radius:15px;padding:24px;text-align:center;background:rgba(0,210,255,.035);transition:.18s}
+.audio-drop.drag-over{border-color:#00d2ff;background:rgba(0,210,255,.12);box-shadow:0 0 22px rgba(0,210,255,.16)}
+.audio-drop p{color:#9eb6cc;margin-bottom:12px}
+.audio-drop small{display:block;color:#6e8ba3;margin-top:10px}
+.audio-status{min-height:24px;color:#88a2b8;text-align:center;margin:12px 0;font-size:.88rem}
+.audio-status.error{color:#ff85a2}
+.audio-player{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.3);border:1px solid rgba(0,210,255,.18);border-radius:12px;padding:12px;margin:12px 0 16px}
+.audio-player[hidden]{display:none}
+.audio-play{flex:0 0 auto;background:rgba(0,210,255,.14);border:1px solid rgba(0,210,255,.35);color:#fff;border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:700}
+.audio-track{flex:1;min-width:0}
+.audio-track strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cfe6fa;font-size:.85rem;margin-bottom:4px}
+.audio-track input{width:100%;accent-color:#00d2ff;cursor:pointer}
+.audio-time{font-family:monospace;font-size:.75rem;color:#88a2b8;white-space:nowrap}
+.audio-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.audio-result{background:rgba(0,0,0,.3);border:1px solid rgba(0,210,255,.18);border-radius:12px;padding:14px;text-align:center}
+.audio-result small{display:block;color:#8fa8bd;text-transform:uppercase;letter-spacing:.5px;font-weight:700;font-size:.72rem}
+.audio-result strong{display:block;color:#00d2ff;font-family:monospace;font-size:1.65rem;margin-top:3px}
+.audio-note{color:#6e8ba3;font-size:.76rem;text-align:center;margin-top:12px}
+
 .delay-table{width:100%;border-collapse:collapse;font-size:.86rem;text-align:left}
 .delay-table th{color:#00d2ff;padding:9px 10px;border-bottom:1px solid rgba(0,210,255,.25);font-size:.78rem;text-transform:uppercase}
 .delay-table td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.06);color:#d8e6f3}
@@ -98,6 +118,10 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255
   .bpm-layout{grid-template-columns:1fr}
   .note-grid{grid-template-columns:repeat(4,1fr)}
 }
+@media(max-width:520px){
+  .audio-results{grid-template-columns:1fr}
+  .audio-player{gap:8px;padding:9px}
+}
 </style>
 </head>
 <body>
@@ -109,6 +133,7 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255
 <a href="#mic">Mikrofon &amp; dB</a>
 <a href="#makam">Makam Hz Tablosu</a>
 <a href="#kulak">İşitme Testi</a>
+<a href="#audio-analysis">BPM &amp; Ton Analizi</a>
 <a href="#bpm">BPM &amp; Delay</a>
 <a href="https://radyoakin.studio">Stüdyo Portalı ↗</a>
 </div>
@@ -255,6 +280,35 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255
     <button class="fbtn stop-btn" onclick="sesDurdur()">⏹ Durdur<span>Testi Bitir</span></button>
   </div>
   <div class="ear-res" id="earInfo">Test etmek için yukarıdaki frekanslardan birine tıklayın (Kulaklık önerilir).</div>
+</div>
+</section>
+
+<!-- SES DOSYASI OTOMATİK BPM & TON ANALİZÖRÜ -->
+<section id="audio-analysis">
+<h2 class="stitle">🎼 Ses Dosyası Otomatik BPM &amp; Ton (Key) Analizörü</h2>
+<p class="sdesc">MP3 veya WAV dosyanızı yükleyin; tahmini tempo ve baskın tonu hiçbir dış servise göndermeden tarayıcınızda analiz edin.</p>
+<div class="box">
+  <div class="audio-drop" id="audioDropZone" role="group" tabindex="0" aria-label="MP3 veya WAV dosyası seçin ya da buraya sürükleyin">
+    <p>🎵 MP3 / WAV dosyanızı buraya sürükleyip bırakın</p>
+    <button class="btn btn-p" id="audioChooseBtn" type="button">Dosya Seç</button>
+    <input id="audioFileInput" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" hidden>
+    <small>Ses dosyası cihazınızdan ayrılmaz; analiz Web Audio API ile bu tarayıcıda yapılır.</small>
+  </div>
+  <div class="audio-status" id="audioStatus" role="status" aria-live="polite">Analiz için bir MP3 veya WAV dosyası seçin.</div>
+  <div class="audio-player" id="audioPlayer" hidden>
+    <button class="audio-play" id="audioPlayBtn" type="button" aria-label="Önizlemeyi oynat">▶ Oynat</button>
+    <div class="audio-track">
+      <strong id="audioFileName"></strong>
+      <input id="audioSeek" type="range" min="0" max="1000" value="0" aria-label="Ses konumu">
+    </div>
+    <span class="audio-time" id="audioTime">0:00 / 0:00</span>
+    <audio id="analysisAudio" preload="metadata"></audio>
+  </div>
+  <div class="audio-results" aria-live="polite">
+    <div class="audio-result"><small>Tahmini Tempo</small><strong id="audioBpm">-- BPM</strong></div>
+    <div class="audio-result"><small>Baskın Ton</small><strong id="audioKey">--</strong></div>
+  </div>
+  <p class="audio-note">Tempo ve ton değerleri ses içeriğine göre yaklaşık sonuçlardır.</p>
 </div>
 </section>
 
@@ -783,6 +837,278 @@ function bpmSifirla(){
 }
 
 delayTablosuGuncelle(120);
+
+/* ==========================================
+   SES DOSYASI OTOMATİK BPM & TON ANALİZÖRÜ
+   ========================================== */
+var audioFileInput = document.getElementById("audioFileInput");
+var audioDropZone = document.getElementById("audioDropZone");
+var analysisAudio = document.getElementById("analysisAudio");
+var audioObjectUrl = null;
+var audioAnalysisRun = 0;
+var audioPlayBtn = document.getElementById("audioPlayBtn");
+var audioSeek = document.getElementById("audioSeek");
+
+document.getElementById("audioChooseBtn").addEventListener("click", function(){
+  audioFileInput.click();
+});
+audioDropZone.addEventListener("click", function(e){
+  if(e.target.closest("button")) return;
+  audioFileInput.click();
+});
+audioDropZone.addEventListener("keydown", function(e){
+  if(e.key === "Enter" || e.key === " "){
+    e.preventDefault();
+    audioFileInput.click();
+  }
+});
+audioFileInput.addEventListener("change", function(){
+  if(this.files && this.files[0]) analyzeAudioFile(this.files[0]);
+  this.value = "";
+});
+["dragenter","dragover"].forEach(function(eventName){
+  audioDropZone.addEventListener(eventName, function(e){
+    e.preventDefault();
+    audioDropZone.classList.add("drag-over");
+  });
+});
+["dragleave","drop"].forEach(function(eventName){
+  audioDropZone.addEventListener(eventName, function(e){
+    e.preventDefault();
+    audioDropZone.classList.remove("drag-over");
+  });
+});
+audioDropZone.addEventListener("drop", function(e){
+  var files = e.dataTransfer && e.dataTransfer.files;
+  if(files && files[0]) analyzeAudioFile(files[0]);
+});
+audioPlayBtn.addEventListener("click", function(){
+  if(analysisAudio.paused){
+    analysisAudio.play().catch(function(){
+      setAudioStatus("Önizleme başlatılamadı; dosyayı yeniden seçip tekrar deneyin.", true);
+    });
+  }else{
+    analysisAudio.pause();
+  }
+});
+analysisAudio.addEventListener("play", function(){
+  audioPlayBtn.innerText = "⏸ Duraklat";
+  audioPlayBtn.setAttribute("aria-label", "Önizlemeyi duraklat");
+});
+analysisAudio.addEventListener("pause", function(){
+  audioPlayBtn.innerText = "▶ Oynat";
+  audioPlayBtn.setAttribute("aria-label", "Önizlemeyi oynat");
+});
+analysisAudio.addEventListener("timeupdate", updateAudioPlayer);
+analysisAudio.addEventListener("loadedmetadata", updateAudioPlayer);
+analysisAudio.addEventListener("ended", updateAudioPlayer);
+audioSeek.addEventListener("input", function(){
+  if(Number.isFinite(analysisAudio.duration) && analysisAudio.duration > 0){
+    analysisAudio.currentTime = (Number(audioSeek.value) / 1000) * analysisAudio.duration;
+  }
+});
+
+function setAudioStatus(message, isError){
+  var status = document.getElementById("audioStatus");
+  status.innerText = message;
+  status.classList.toggle("error", Boolean(isError));
+}
+
+function formatAudioTime(seconds){
+  if(!Number.isFinite(seconds)) return "0:00";
+  var whole = Math.floor(seconds);
+  return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+}
+
+function updateAudioPlayer(){
+  var duration = analysisAudio.duration;
+  if(Number.isFinite(duration) && duration > 0){
+    audioSeek.value = Math.round((analysisAudio.currentTime / duration) * 1000);
+    document.getElementById("audioTime").innerText =
+      formatAudioTime(analysisAudio.currentTime) + " / " + formatAudioTime(duration);
+  }else{
+    document.getElementById("audioTime").innerText = "0:00 / 0:00";
+  }
+}
+
+async function analyzeAudioFile(file){
+  var extension = file.name.toLowerCase().split(".").pop();
+  if(extension !== "mp3" && extension !== "wav"){
+    setAudioStatus("Desteklenmeyen dosya türü. Lütfen MP3 veya WAV seçin.", true);
+    return;
+  }
+
+  var run = ++audioAnalysisRun;
+  if(audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
+  audioObjectUrl = URL.createObjectURL(file);
+  analysisAudio.src = audioObjectUrl;
+  analysisAudio.load();
+  document.getElementById("audioFileName").innerText = file.name;
+  document.getElementById("audioPlayer").hidden = false;
+  document.getElementById("audioBpm").innerText = "-- BPM";
+  document.getElementById("audioKey").innerText = "--";
+  setAudioStatus("Dosya tarayıcıda çözülüyor ve analiz ediliyor…");
+
+  var context = null;
+  try{
+    await new Promise(function(resolve){ setTimeout(resolve, 20); });
+    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if(!AudioContextClass) throw new Error("Bu tarayıcı Web Audio API'yi desteklemiyor.");
+    context = new AudioContextClass();
+    var arrayBuffer = await file.arrayBuffer();
+    var decoded = await context.decodeAudioData(arrayBuffer);
+    if(run !== audioAnalysisRun) return;
+    var result = analyzeDecodedAudio(decoded);
+    document.getElementById("audioBpm").innerText = result.bpm ? result.bpm.toFixed(1) + " BPM" : "Bulunamadı";
+    document.getElementById("audioKey").innerText = result.key || "Bulunamadı";
+    setAudioStatus("Analiz tamamlandı: " + file.name);
+  }catch(error){
+    if(run === audioAnalysisRun){
+      setAudioStatus(error && error.message ? error.message : "Dosya okunamadı. Geçerli bir MP3 veya WAV dosyası deneyin.", true);
+    }
+  }finally{
+    if(context && context.state !== "closed") await context.close();
+  }
+}
+
+function analyzeDecodedAudio(buffer){
+  var sampleRate = buffer.sampleRate;
+  var channels = [];
+  for(var channel = 0; channel < buffer.numberOfChannels; channel++){
+    channels.push(buffer.getChannelData(channel));
+  }
+
+  var frameSize = Math.max(1, Math.round(sampleRate * 0.01));
+  var frameCount = Math.ceil(buffer.length / frameSize);
+  var rmsValues = new Float32Array(frameCount);
+  for(var frame = 0; frame < frameCount; frame++){
+    var start = frame * frameSize;
+    var end = Math.min(buffer.length, start + frameSize);
+    var sum = 0;
+    for(var i = start; i < end; i++){
+      for(var ch = 0; ch < channels.length; ch++) sum += channels[ch][i] * channels[ch][i];
+    }
+    rmsValues[frame] = Math.sqrt(sum / Math.max(1, (end - start) * channels.length));
+  }
+  var onset = new Float32Array(frameCount);
+  var onsetSum = 0;
+  for(var r = 1; r < frameCount; r++){
+    onset[r] = Math.max(0, Math.log(rmsValues[r] + 0.0001) - Math.log(rmsValues[r - 1] + 0.0001));
+    onsetSum += onset[r];
+  }
+  var bpm = estimateAudioBpm(onset, frameSize / sampleRate, onsetSum / Math.max(1, frameCount - 1));
+  var key = estimateAudioKey(channels, sampleRate, buffer.length);
+  return {bpm:bpm, key:key};
+}
+
+function estimateAudioBpm(onset, frameDuration, averageOnset){
+  if(onset.length < 150 || averageOnset < 0.0005) return null;
+  var minLag = Math.max(1, Math.floor(60 / (220 * frameDuration)));
+  var maxLag = Math.min(onset.length - 1, Math.ceil(60 / (55 * frameDuration)));
+  var bestLag = 0, bestScore = -1;
+  for(var lag = minLag; lag <= maxLag; lag++){
+    var product = 0, leftPower = 0, rightPower = 0;
+    for(var i = lag; i < onset.length; i++){
+      var left = onset[i], right = onset[i - lag];
+      product += left * right;
+      leftPower += left * left;
+      rightPower += right * right;
+    }
+    var score = product / Math.sqrt(leftPower * rightPower + 1e-12);
+    if(score > bestScore){
+      bestScore = score;
+      bestLag = lag;
+    }
+  }
+  if(!bestLag || bestScore < 0.08) return null;
+  return 60 / (bestLag * frameDuration);
+}
+
+function fftInPlace(real, imaginary){
+  var n = real.length;
+  for(var i = 1, j = 0; i < n; i++){
+    var bit = n >> 1;
+    for(; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if(i < j){
+      var temp = real[i]; real[i] = real[j]; real[j] = temp;
+      temp = imaginary[i]; imaginary[i] = imaginary[j]; imaginary[j] = temp;
+    }
+  }
+  for(var size = 2; size <= n; size <<= 1){
+    var angle = -2 * Math.PI / size;
+    var stepReal = Math.cos(angle), stepImaginary = Math.sin(angle);
+    for(var start = 0; start < n; start += size){
+      var wr = 1, wi = 0, half = size >> 1;
+      for(var k = 0; k < half; k++){
+        var even = start + k, odd = even + half;
+        var tr = wr * real[odd] - wi * imaginary[odd];
+        var ti = wr * imaginary[odd] + wi * real[odd];
+        real[odd] = real[even] - tr;
+        imaginary[odd] = imaginary[even] - ti;
+        real[even] += tr;
+        imaginary[even] += ti;
+        var nextWr = wr * stepReal - wi * stepImaginary;
+        wi = wr * stepImaginary + wi * stepReal;
+        wr = nextWr;
+      }
+    }
+  }
+}
+
+function estimateAudioKey(channels, sampleRate, length){
+  var fftSize = 8192;
+  if(length < fftSize) return null;
+  var step = Math.max(1, Math.floor(sampleRate * 0.25));
+  var real = new Float64Array(fftSize), imaginary = new Float64Array(fftSize);
+  var chroma = new Float64Array(12);
+  var window = new Float64Array(fftSize);
+  for(var w = 0; w < fftSize; w++) window[w] = 0.5 - 0.5 * Math.cos(2 * Math.PI * w / (fftSize - 1));
+  var frames = 0;
+  for(var offset = 0; offset + fftSize <= length; offset += step){
+    for(var i = 0; i < fftSize; i++){
+      var sample = 0;
+      for(var ch = 0; ch < channels.length; ch++) sample += channels[ch][offset + i];
+      real[i] = (sample / channels.length) * window[i];
+      imaginary[i] = 0;
+    }
+    fftInPlace(real, imaginary);
+    for(var bin = 1; bin < fftSize / 2; bin++){
+      var frequency = bin * sampleRate / fftSize;
+      if(frequency < 55 || frequency > 2000) continue;
+      var magnitude = Math.sqrt(real[bin] * real[bin] + imaginary[bin] * imaginary[bin]);
+      var midi = Math.round(69 + 12 * Math.log2(frequency / 440));
+      var pitchClass = ((midi % 12) + 12) % 12;
+      chroma[pitchClass] += magnitude / Math.sqrt(frequency);
+    }
+    frames++;
+  }
+  if(!frames) return null;
+
+  var noteNames = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  var profiles = {
+    major:[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],
+    minor:[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17]
+  };
+  var chromaMean = chroma.reduce(function(total, value){ return total + value; }, 0) / 12;
+  var chromaVariance = chroma.reduce(function(total, value){ return total + Math.pow(value - chromaMean, 2); }, 0);
+  if(chromaVariance < 1e-10) return null;
+  var best = {score:-Infinity, name:null};
+  Object.keys(profiles).forEach(function(mode){
+    for(var root = 0; root < 12; root++){
+      var profile = profiles[mode], profileMean = profile.reduce(function(total, value){ return total + value; }, 0) / 12;
+      var dot = 0, profileVariance = 0;
+      for(var pitch = 0; pitch < 12; pitch++){
+        var expected = profile[(pitch - root + 12) % 12] - profileMean;
+        dot += (chroma[pitch] - chromaMean) * expected;
+        profileVariance += expected * expected;
+      }
+      var score = dot / Math.sqrt(chromaVariance * profileVariance);
+      if(score > best.score) best = {score:score, name:noteNames[root] + (mode === "major" ? " Major" : " Minor")};
+    }
+  });
+  return best.name;
+}
 
 document.addEventListener("keydown", function(e){
   if(e.code === "Space" && document.activeElement.tagName !== "BUTTON" && document.activeElement.tagName !== "INPUT"){
