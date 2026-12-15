@@ -38,7 +38,7 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255
 <div class="hero">
 <span class="badge">İNTERAKTİF SES LABORATUVARI</span>
 <h1>AKUSTİK &amp; FREKANS TEST MERKEZİ</h1>
-<p>Kulaklık, stüdyo monitörü veya araç ses sisteminizi gerçek frekans dalgalarıyla test edin, canlı spektrumu izleyin ve BPM hızını ölçün.</p>
+<p>Kulaklık, stüdyo monitörü veya araç ses sisteminizi gerçek frekans dalgalarıyla test edin, canlı spektrumu izleyin ve hassas BPM hızını ölçün.</p>
 <a href="https://radyoakin.studio" class="btn btn-p">🎧 Ana Stüdyo Portalı (radyoakin.studio)</a>
 </div>
 <section id="bass">
@@ -56,10 +56,10 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255
 </div>
 </section>
 <section id="bpm">
-<h2 class="stitle">⏱️ Canlı BPM (Tempo) Ölçer</h2>
-<p class="sdesc">Dinlediğiniz şarkının ritmine göre butona arka arkaya tıklayın (veya Boşluk tuşuna basın).</p>
+<h2 class="stitle">⏱️ Hassas Canlı BPM (Tempo) Ölçer</h2>
+<p class="sdesc">Dinlediğiniz şarkının ritmine göre butona tıklayın veya Boşluk tuşuna basın (Son 8 vuruş ortalaması).</p>
 <div class="box">
-<div class="bpm-val" id="bpmOut">0 BPM</div>
+<div class="bpm-val" id="bpmOut">0.0 BPM</div>
 <button class="tap-btn" onclick="tapTempo()">🥁 RİTİMLE TIKLA (TAP)</button>
 <div style="margin-top:12px"><button class="btn btn-s" onclick="bpmSifirla()">Sıfırla</button></div>
 </div>
@@ -103,12 +103,13 @@ function tapTempo(){
 var now=Date.now();
 if(taps.length>0&&now-taps[taps.length-1]>2500)taps=[];
 taps.push(now);
+if(taps.length>8)taps.shift();
 if(taps.length>1){
 var diff=(taps[taps.length-1]-taps[0])/(taps.length-1);
-document.getElementById("bpmOut").innerText=Math.round(60000/diff)+" BPM";
+document.getElementById("bpmOut").innerText=(60000/diff).toFixed(1)+" BPM";
 }
 }
-function bpmSifirla(){taps=[];document.getElementById("bpmOut").innerText="0 BPM"}
+function bpmSifirla(){taps=[];document.getElementById("bpmOut").innerText="0.0 BPM"}
 document.addEventListener("keydown",function(e){if(e.code==="Space"&&document.activeElement.tagName!=="BUTTON"){e.preventDefault();tapTempo()}});
 </script>
 </body>
