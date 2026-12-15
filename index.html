@@ -4,12 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Radyo Akın Tech | Ses &amp; Akustik Test Laboratuvarı</title>
+<meta name="description" content="Prod. Radyo Akın Akustik Laboratuvarı - Hoparlör sub-bass frekans testi, stereo kanal kontrolü ve canlı BPM ölçer.">
+<meta name="theme-color" content="#05080f">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;scroll-behavior:smooth}
 body{background:#05080f;background-image:radial-gradient(circle at 15% 20%,rgba(0,210,255,.15),transparent 45%),radial-gradient(circle at 85% 80%,rgba(123,44,191,.18),transparent 45%);color:#fff;min-height:100vh;line-height:1.6}
 nav{position:sticky;top:0;z-index:100;background:rgba(5,8,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,210,255,.15);padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none}.logo span{color:#00d2ff}
-.nav-links{display:flex;gap:18px}.nav-links a{color:#b0c4de;text-decoration:none;font-size:.95rem}.nav-links a:hover{color:#00d2ff}
+.nav-links{display:flex;gap:18px;align-items:center}.nav-links a{color:#b0c4de;text-decoration:none;font-size:.95rem;transition:.2s}.nav-links a:hover{color:#00d2ff}
+.mbtn{display:none;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.3);color:#fff;font-size:1.2rem;padding:4px 10px;border-radius:8px;cursor:pointer}
 .hero{max-width:960px;margin:0 auto;padding:55px 20px 35px;text-align:center}
 .badge{display:inline-block;background:linear-gradient(90deg,#00d2ff,#3a7bd5);color:#000;padding:5px 16px;border-radius:50px;font-size:.8rem;font-weight:800;margin-bottom:14px}
 h1{font-size:2.5rem;font-weight:800;margin-bottom:12px}.hero p{color:#9eb3c2;max-width:620px;margin:0 auto 24px}
@@ -18,8 +21,11 @@ h1{font-size:2.5rem;font-weight:800;margin-bottom:12px}.hero p{color:#9eb3c2;max
 section{max-width:960px;margin:0 auto;padding:35px 20px}
 .stitle{font-size:1.65rem;margin-bottom:6px;text-align:center}.sdesc{color:#8fa8bd;text-align:center;margin-bottom:22px;font-size:.95rem}
 .box{background:rgba(255,255,255,.03);border:1px solid rgba(0,210,255,.2);border-radius:20px;padding:24px;text-align:center}
-canvas{width:100%;height:140px;background:#020408;border-radius:12px;border:1px solid rgba(0,210,255,.15);margin-bottom:16px;display:block}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+canvas{width:100%;height:150px;background:#020408;border-radius:12px;border:1px solid rgba(0,210,255,.15);margin-bottom:16px;display:block}
+.pan-bar{display:flex;justify-content:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.pbtn{background:rgba(255,255,255,.05);border:1px solid rgba(0,210,255,.25);color:#b0c4de;padding:7px 14px;border-radius:9px;font-size:.84rem;font-weight:600;cursor:pointer;transition:.15s}
+.pbtn.active,.pbtn:hover{background:rgba(0,210,255,.22);border-color:#00d2ff;color:#fff}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
 .fbtn{background:#0c1424;border:1px solid rgba(0,210,255,.3);color:#fff;padding:16px 12px;border-radius:14px;font-weight:700;cursor:pointer;transition:.15s}
 .fbtn span{display:block;font-size:.78rem;color:#00d2ff;margin-top:4px;font-weight:500}
 .fbtn:hover,.fbtn.on{background:#00d2ff;color:#000;box-shadow:0 0 20px rgba(0,210,255,.4)}.fbtn:hover span,.fbtn.on span{color:#000}
@@ -27,34 +33,57 @@ canvas{width:100%;height:140px;background:#020408;border-radius:12px;border:1px 
 .tap-btn{background:linear-gradient(135deg,#00d2ff,#7b2cbf);color:#fff;font-size:1.1rem;font-weight:800;padding:18px 36px;border-radius:16px;border:none;cursor:pointer;box-shadow:0 8px 25px rgba(0,210,255,.3);transition:.1s}
 .tap-btn:active{transform:scale(.94)}
 footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255,.07);color:#5c7080;font-size:.88rem;margin-top:30px}
-@media(max-width:600px){h1{font-size:2rem}.nav-links{display:none}}
+@media(max-width:650px){
+  h1{font-size:2rem}
+  .mbtn{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(5,8,15,.98);border-bottom:1px solid rgba(0,210,255,.25);flex-direction:column;padding:16px 5%;gap:12px}
+  .nav-links.open{display:flex}
+}
 </style>
 </head>
 <body>
 <nav>
 <a href="#" class="logo">RADYO AKIN <span>TECH</span></a>
-<div class="nav-links"><a href="#bass">Hoparlör &amp; Bas Testi</a><a href="#bpm">BPM Ölçer</a><a href="https://radyoakin.studio">Stüdyo Portalı ↗</a></div>
+<button class="mbtn" id="mBtn" aria-label="Menü">☰</button>
+<div class="nav-links" id="nLinks">
+<a href="#bass">Hoparlör &amp; Bas Testi</a>
+<a href="#bpm">BPM Ölçer</a>
+<a href="https://radyoakin.studio">Stüdyo Portalı ↗</a>
+</div>
 </nav>
+
 <div class="hero">
 <span class="badge">İNTERAKTİF SES LABORATUVARI</span>
 <h1>AKUSTİK &amp; FREKANS TEST MERKEZİ</h1>
-<p>Kulaklık, stüdyo monitörü veya araç ses sisteminizi gerçek frekans dalgalarıyla test edin, canlı spektrumu izleyin ve hassas BPM hızını ölçün.</p>
+<p>Kulaklık, stüdyo monitörü veya araç ses sisteminizi gerçek frekans dalgalarıyla test edin, stereo kanal ayrımını kontrol edin ve hassas BPM hızını ölçün.</p>
 <a href="https://radyoakin.studio" class="btn btn-p">🎧 Ana Stüdyo Portalı (radyoakin.studio)</a>
 </div>
+
 <section id="bass">
-<h2 class="stitle">🔊 Hoparlör &amp; Sub-Bass Frekans Testi</h2>
-<p class="sdesc">Frekanslardan birine tıklayarak ses dalgasını canlı spektrumda görün ve ses sisteminizi test edin.</p>
+<h2 class="stitle">🔊 Hoparlör, Stereo &amp; Sub-Bass Testi</h2>
+<p class="sdesc">Önce kanal yönünü seçin, ardından frekanslardan birine tıklayarak ses dalgasını canlı spektrumda izleyin.</p>
 <div class="box">
 <canvas id="cv"></canvas>
+
+<div class="pan-bar">
+  <button class="pbtn" id="pan-left" onclick="kanalSec(-1,this)">⬅️ Sadece Sol (L)</button>
+  <button class="pbtn active" id="pan-center" onclick="kanalSec(0,this)">↔️ Stereo Merkez (L+R)</button>
+  <button class="pbtn" id="pan-right" onclick="kanalSec(1,this)">➡️ Sadece Sağ (R)</button>
+</div>
+
 <div class="fgrid">
 <button class="fbtn" onclick="frekansCal(35,this)">35 Hz<span>Derin Sub-Bass</span></button>
 <button class="fbtn" onclick="frekansCal(65,this)">65 Hz<span>Darbuka &amp; Kick Bas</span></button>
+<button class="fbtn" onclick="frekansCal(120,this)">120 Hz<span>Punch &amp; Göğüs Bası</span></button>
 <button class="fbtn" onclick="frekansCal(440,this)">440 Hz<span>Stüdyo Referans (La)</span></button>
-<button class="fbtn" onclick="frekansCal(8000,this)">8.000 Hz<span>Tiz &amp; Zil Netliği</span></button>
-<button class="fbtn" style="border-color:#ff2a5f" onclick="sesDurdur()">⏹ Sesi Durdur<span>Sustur</span></button>
+<button class="fbtn" onclick="frekansCal(2500,this)">2.500 Hz<span>Vokal &amp; Mid Netliği</span></button>
+<button class="fbtn" onclick="frekansCal(8000,this)">8.000 Hz<span>Tiz &amp; Zil Parlaklığı</span></button>
+<button class="fbtn" onclick="frekansCal(14000,this)">14.000 Hz<span>Ultra Tiz &amp; Kulak Testi</span></button>
+<button class="fbtn" style="border-color:#ff2a5f;background:rgba(255,42,95,.12)" onclick="sesDurdur()">⏹ Sesi Durdur<span>Sustur</span></button>
 </div>
 </div>
 </section>
+
 <section id="bpm">
 <h2 class="stitle">⏱️ Hassas Canlı BPM (Tempo) Ölçer</h2>
 <p class="sdesc">Dinlediğiniz şarkının ritmine göre butona tıklayın veya Boşluk tuşuna basın (Son 8 vuruş ortalaması).</p>
@@ -64,53 +93,144 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255
 <div style="margin-top:12px"><button class="btn btn-s" onclick="bpmSifirla()">Sıfırla</button></div>
 </div>
 </section>
+
 <footer>© 2026 Radyo Akın Tech — Prod. Radyo Akın Akustik Laboratuvarı</footer>
+
 <script>
-var actx,osc,analyser,anim,cv=document.getElementById("cv"),c=cv.getContext("2d");
-function frekansCal(hz,el){
-sesDurdur();
-actx=new(window.AudioContext||window.webkitAudioContext)();
-osc=actx.createOscillator();analyser=actx.createAnalyser();
-var g=actx.createGain();g.gain.value=.25;
-osc.type="sine";osc.frequency.value=hz;
-osc.connect(g);g.connect(analyser);analyser.connect(actx.destination);
-osc.start();
-document.querySelectorAll(".fbtn").forEach(function(b){b.classList.remove("on")});
-if(el)el.classList.add("on");
-ciz();
+var actx = null, osc = null, gainNode = null, panNode = null, analyser = null, anim = null;
+var aktifPan = 0;
+var cv = document.getElementById("cv"), c = cv.getContext("2d");
+
+function canvasBoyutla(){
+  cv.width = cv.offsetWidth || 600;
+  cv.height = cv.offsetHeight || 150;
 }
+window.addEventListener("resize", canvasBoyutla);
+canvasBoyutla();
+
+var mBtn = document.getElementById("mBtn"), nLinks = document.getElementById("nLinks");
+mBtn.addEventListener("click", function(){ nLinks.classList.toggle("open"); });
+
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+  anchor.addEventListener("click", function(e){
+    var targetId = this.getAttribute("href");
+    if(targetId === "#"){
+      e.preventDefault();
+      window.scrollTo({top:0, behavior:"smooth"});
+      return;
+    }
+    var targetEl = document.querySelector(targetId);
+    if(targetEl){
+      e.preventDefault();
+      nLinks.classList.remove("open");
+      targetEl.scrollIntoView({behavior:"smooth"});
+    }
+  });
+});
+
+function kanalSec(val, el){
+  aktifPan = val;
+  document.querySelectorAll(".pbtn").forEach(function(b){ b.classList.remove("active"); });
+  el.classList.add("active");
+  if(panNode && actx){
+    panNode.pan.setValueAtTime(aktifPan, actx.currentTime);
+  }
+}
+
+function frekansCal(hz, el){
+  if(!actx) actx = new(window.AudioContext || window.webkitAudioContext)();
+  if(actx.state === "suspended") actx.resume();
+
+  if(osc){
+    try{ osc.stop(); }catch(e){}
+    osc = null;
+  }
+  if(anim) cancelAnimationFrame(anim);
+
+  osc = actx.createOscillator();
+  gainNode = actx.createGain();
+  analyser = actx.createAnalyser();
+  analyser.fftSize = 1024;
+
+  // Yumuşak giriş (hoparlör çıtlamasını önler)
+  var t = actx.currentTime;
+  gainNode.gain.setValueAtTime(0.001, t);
+  gainNode.gain.linearRampToValueAtTime(0.25, t + 0.05);
+
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(hz, t);
+
+  if(actx.createStereoPanner){
+    panNode = actx.createStereoPanner();
+    panNode.pan.setValueAtTime(aktifPan, t);
+    osc.connect(gainNode);
+    gainNode.connect(panNode);
+    panNode.connect(analyser);
+  }else{
+    osc.connect(gainNode);
+    gainNode.connect(analyser);
+  }
+  analyser.connect(actx.destination);
+  osc.start(t);
+
+  document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.remove("on"); });
+  if(el) el.classList.add("on");
+  ciz();
+}
+
 function sesDurdur(){
-if(osc){try{osc.stop()}catch(e){}osc=null}
-if(anim)cancelAnimationFrame(anim);
-document.querySelectorAll(".fbtn").forEach(function(b){b.classList.remove("on")});
-c.clearRect(0,0,cv.width,cv.height);
+  if(osc && actx){
+    var t = actx.currentTime;
+    try{
+      gainNode.gain.setValueAtTime(gainNode.gain.value, t);
+      gainNode.gain.linearRampToValueAtTime(0.0001, t + 0.04);
+      var oldOsc = osc;
+      setTimeout(function(){ try{ oldOsc.stop(); }catch(e){} }, 50);
+    }catch(e){}
+    osc = null;
+  }
+  if(anim) cancelAnimationFrame(anim);
+  document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.remove("on"); });
+  c.clearRect(0, 0, cv.width, cv.height);
 }
+
 function ciz(){
-anim=requestAnimationFrame(ciz);
-var data=new Uint8Array(analyser.frequencyBinCount);
-analyser.getByteTimeDomainData(data);
-c.fillStyle="#020408";c.fillRect(0,0,cv.width,cv.height);
-c.lineWidth=3;c.strokeStyle="#00d2ff";c.beginPath();
-var slice=cv.width/data.length,x=0;
-for(var i=0;i<data.length;i++){
-var v=data[i]/128.0,y=v*cv.height/2;
-if(i===0)c.moveTo(x,y);else c.lineTo(x,y);x+=slice;
+  anim = requestAnimationFrame(ciz);
+  if(!analyser) return;
+  var data = new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteTimeDomainData(data);
+  c.fillStyle = "#020408";
+  c.fillRect(0, 0, cv.width, cv.height);
+  c.lineWidth = 2.5;
+  c.strokeStyle = "#00d2ff";
+  c.beginPath();
+  var slice = cv.width / data.length, x = 0;
+  for(var i = 0; i < data.length; i++){
+    var v = data[i] / 128.0, y = v * cv.height / 2;
+    if(i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+    x += slice;
+  }
+  c.stroke();
 }
-c.stroke();
-}
-var taps=[];
+
+var taps = [];
 function tapTempo(){
-var now=Date.now();
-if(taps.length>0&&now-taps[taps.length-1]>2500)taps=[];
-taps.push(now);
-if(taps.length>8)taps.shift();
-if(taps.length>1){
-var diff=(taps[taps.length-1]-taps[0])/(taps.length-1);
-document.getElementById("bpmOut").innerText=(60000/diff).toFixed(1)+" BPM";
+  var now = Date.now();
+  if(taps.length > 0 && now - taps[taps.length - 1] > 2500) taps = [];
+  taps.push(now);
+  if(taps.length > 8) taps.shift();
+  if(taps.length > 1){
+    var diff = (taps[taps.length - 1] - taps[0]) / (taps.length - 1);
+    document.getElementById("bpmOut").innerText = (60000 / diff).toFixed(1) + " BPM";
+  }
 }
-}
-function bpmSifirla(){taps=[];document.getElementById("bpmOut").innerText="0.0 BPM"}
-document.addEventListener("keydown",function(e){if(e.code==="Space"&&document.activeElement.tagName!=="BUTTON"){e.preventDefault();tapTempo()}});
+function bpmSifirla(){ taps = []; document.getElementById("bpmOut").innerText = "0.0 BPM"; }
+document.addEventListener("keydown", function(e){
+  if(e.code === "Space" && document.activeElement.tagName !== "BUTTON"){
+    e.preventDefault();
+    tapTempo();
+  }
+});
 </script>
 </body>
 </html>
