@@ -3,63 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Radyo Akın Tech | AI &amp; Ses Teknolojileri</title>
+<title>Radyo Akın Tech | Ses &amp; Akustik Test Laboratuvarı</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;scroll-behavior:smooth}
 body{background:#05080f;background-image:radial-gradient(circle at 15% 20%,rgba(0,210,255,.15),transparent 45%),radial-gradient(circle at 85% 80%,rgba(123,44,191,.18),transparent 45%);color:#fff;min-height:100vh;line-height:1.6}
-nav{position:sticky;top:0;z-index:100;background:rgba(5,8,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,210,255,.15);padding:15px 5%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none;letter-spacing:1px}.logo span{color:#00d2ff}
-.nav-links{display:flex;gap:20px}.nav-links a{color:#b0c4de;text-decoration:none;font-size:.95rem}.nav-links a:hover{color:#00d2ff}
-.hero{max-width:960px;margin:0 auto;padding:70px 20px 45px;text-align:center}
-.badge{display:inline-block;background:linear-gradient(90deg,#00d2ff,#3a7bd5);color:#000;padding:5px 16px;border-radius:50px;font-size:.8rem;font-weight:800;margin-bottom:16px;letter-spacing:1px}
-h1{font-size:2.7rem;font-weight:800;margin-bottom:14px}.hero p{color:#9eb3c2;max-width:640px;margin:0 auto 28px;font-size:1.08rem}
-.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.btn{text-decoration:none;color:#fff;padding:13px 26px;border-radius:12px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:.2s}
-.btn-p{background:linear-gradient(90deg,#00d2ff,#0072ff);color:#fff;box-shadow:0 6px 20px rgba(0,210,255,.3)}
-.btn-s{background:rgba(255,255,255,.06);border:1px solid rgba(0,210,255,.25)}.btn:hover{transform:translateY(-3px)}
-section{max-width:960px;margin:0 auto;padding:45px 20px}
-.stitle{font-size:1.8rem;margin-bottom:8px;text-align:center}.sdesc{color:#8fa8bd;text-align:center;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:rgba(255,255,255,.03);border:1px solid rgba(0,210,255,.15);border-radius:16px;padding:24px;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:#00d2ff;box-shadow:0 10px 30px rgba(0,210,255,.12)}
-.card h3{color:#00d2ff;margin-bottom:10px;font-size:1.15rem}.card p{color:#9eb3c2;font-size:.93rem}
-footer{text-align:center;padding:35px 20px;border-top:1px solid rgba(255,255,255,.07);color:#5c7080;font-size:.88rem;margin-top:40px}
+nav{position:sticky;top:0;z-index:100;background:rgba(5,8,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,210,255,.15);padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none}.logo span{color:#00d2ff}
+.nav-links{display:flex;gap:18px}.nav-links a{color:#b0c4de;text-decoration:none;font-size:.95rem}.nav-links a:hover{color:#00d2ff}
+.hero{max-width:960px;margin:0 auto;padding:55px 20px 35px;text-align:center}
+.badge{display:inline-block;background:linear-gradient(90deg,#00d2ff,#3a7bd5);color:#000;padding:5px 16px;border-radius:50px;font-size:.8rem;font-weight:800;margin-bottom:14px}
+h1{font-size:2.5rem;font-weight:800;margin-bottom:12px}.hero p{color:#9eb3c2;max-width:620px;margin:0 auto 24px}
+.btn{text-decoration:none;color:#fff;padding:12px 24px;border-radius:12px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;transition:.2s}
+.btn-p{background:linear-gradient(90deg,#00d2ff,#0072ff)}.btn-s{background:rgba(255,255,255,.07);border:1px solid rgba(0,210,255,.25)}.btn:hover{transform:translateY(-2px)}
+section{max-width:960px;margin:0 auto;padding:35px 20px}
+.stitle{font-size:1.65rem;margin-bottom:6px;text-align:center}.sdesc{color:#8fa8bd;text-align:center;margin-bottom:22px;font-size:.95rem}
+.box{background:rgba(255,255,255,.03);border:1px solid rgba(0,210,255,.2);border-radius:20px;padding:24px;text-align:center}
+canvas{width:100%;height:140px;background:#020408;border-radius:12px;border:1px solid rgba(0,210,255,.15);margin-bottom:16px;display:block}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+.fbtn{background:#0c1424;border:1px solid rgba(0,210,255,.3);color:#fff;padding:16px 12px;border-radius:14px;font-weight:700;cursor:pointer;transition:.15s}
+.fbtn span{display:block;font-size:.78rem;color:#00d2ff;margin-top:4px;font-weight:500}
+.fbtn:hover,.fbtn.on{background:#00d2ff;color:#000;box-shadow:0 0 20px rgba(0,210,255,.4)}.fbtn:hover span,.fbtn.on span{color:#000}
+.bpm-val{font-size:3.2rem;font-weight:800;color:#00d2ff;margin:10px 0}
+.tap-btn{background:linear-gradient(135deg,#00d2ff,#7b2cbf);color:#fff;font-size:1.1rem;font-weight:800;padding:18px 36px;border-radius:16px;border:none;cursor:pointer;box-shadow:0 8px 25px rgba(0,210,255,.3);transition:.1s}
+.tap-btn:active{transform:scale(.94)}
+footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255,.07);color:#5c7080;font-size:.88rem;margin-top:30px}
 @media(max-width:600px){h1{font-size:2rem}.nav-links{display:none}}
 </style>
 </head>
 <body>
 <nav>
 <a href="#" class="logo">RADYO AKIN <span>TECH</span></a>
-<div class="nav-links"><a href="#araclar">Teknoloji &amp; AI</a><a href="#projeler">Web Projeleri</a><a href="https://radyoakin.studio">Stüdyo Portalı ↗</a></div>
+<div class="nav-links"><a href="#bass">Hoparlör &amp; Bas Testi</a><a href="#bpm">BPM Ölçer</a><a href="https://radyoakin.studio">Stüdyo Portalı ↗</a></div>
 </nav>
 <div class="hero">
-<span class="badge">AI &amp; SES TEKNOLOJİLERİ LAB</span>
-<h1>GELECEĞİN SES VE WEB PROJELERİ</h1>
-<p>Yapay zeka destekli ses ayrıştırma, akustik mastering çalışmaları ve tarayıcı tabanlı interaktif müzik teknolojileri merkezi.</p>
-<div class="cta">
-<a href="https://radyoakin.studio" class="btn btn-p">🎧 Ana Stüdyo Portalına Git (radyoakin.studio)</a>
-<a id="ytBtn" href="#" target="_blank" class="btn btn-s">YouTube Kanalı ↗</a>
+<span class="badge">İNTERAKTİF SES LABORATUVARI</span>
+<h1>AKUSTİK &amp; FREKANS TEST MERKEZİ</h1>
+<p>Kulaklık, stüdyo monitörü veya araç ses sisteminizi gerçek frekans dalgalarıyla test edin, canlı spektrumu izleyin ve BPM hızını ölçün.</p>
+<a href="https://radyoakin.studio" class="btn btn-p">🎧 Ana Stüdyo Portalı (radyoakin.studio)</a>
 </div>
+<section id="bass">
+<h2 class="stitle">🔊 Hoparlör &amp; Sub-Bass Frekans Testi</h2>
+<p class="sdesc">Frekanslardan birine tıklayarak ses dalgasını canlı spektrumda görün ve ses sisteminizi test edin.</p>
+<div class="box">
+<canvas id="cv"></canvas>
+<div class="fgrid">
+<button class="fbtn" onclick="frekansCal(35,this)">35 Hz<span>Derin Sub-Bass</span></button>
+<button class="fbtn" onclick="frekansCal(65,this)">65 Hz<span>Darbuka &amp; Kick Bas</span></button>
+<button class="fbtn" onclick="frekansCal(440,this)">440 Hz<span>Stüdyo Referans (La)</span></button>
+<button class="fbtn" onclick="frekansCal(8000,this)">8.000 Hz<span>Tiz &amp; Zil Netliği</span></button>
+<button class="fbtn" style="border-color:#ff2a5f" onclick="sesDurdur()">⏹ Sesi Durdur<span>Sustur</span></button>
 </div>
-<section id="araclar">
-<h2 class="stitle">Ses Mühendisliği &amp; AI Laboratuvarı</h2>
-<p class="sdesc">Prod. Radyo Akın altyapısında kullanılan dijital ses işleme teknolojileri.</p>
-<div class="grid">
-<div class="card"><h3>🤖 AI Vokal &amp; Enstrüman Ayrıştırma</h3><p>Kayıtlardan vokal, darbuka ve bas kanallarını yüksek netlikle ayrıştıran yapay zeka tabanlı ses işleme teknikleri.</p></div>
-<div class="card"><h3>🎚️ Çoklu Cihaz Akustik Dengeleme</h3><p>Kulaklık, telefon hoparlörü ve araç ses sistemlerinde aynı dinamik gücü koruyan frekans mühendisliği.</p></div>
-<div class="card"><h3>🌐 Web Audio &amp; İnteraktif Araçlar</h3><p>Tarayıcı üzerinden sıfır gecikmeyle çalışan sanal ritim pad ve enstrüman sentezleyici uygulamaları.</p></div>
 </div>
 </section>
-<section id="projeler" style="text-align:center">
-<h2 class="stitle">Bağlı Platformlar</h2>
-<p class="sdesc">Tüm remiksler, canlı sohbet odası ve interaktif stüdyo araçları ana merkezimizde yayında.</p>
-<a href="https://radyoakin.studio" class="btn btn-s">🌐 radyoakin.studio</a>
-<a href="mailto:iletisim@radyoakin.studio" class="btn btn-s" style="margin-left:10px">✉ iletisim@radyoakin.studio</a>
+<section id="bpm">
+<h2 class="stitle">⏱️ Canlı BPM (Tempo) Ölçer</h2>
+<p class="sdesc">Dinlediğiniz şarkının ritmine göre butona arka arkaya tıklayın (veya Boşluk tuşuna basın).</p>
+<div class="box">
+<div class="bpm-val" id="bpmOut">0 BPM</div>
+<button class="tap-btn" onclick="tapTempo()">🥁 RİTİMLE TIKLA (TAP)</button>
+<div style="margin-top:12px"><button class="btn btn-s" onclick="bpmSifirla()">Sıfırla</button></div>
+</div>
 </section>
-<footer>© 2026 Radyo Akın Tech — Prod. Radyo Akın Teknoloji Ağı</footer>
+<footer>© 2026 Radyo Akın Tech — Prod. Radyo Akın Akustik Laboratuvarı</footer>
 <script>
-var a="https://www.",b="youtube",c=".com/";
-document.getElementById("ytBtn").href=a+b+c+"@radyoakin";
+var actx,osc,analyser,anim,cv=document.getElementById("cv"),c=cv.getContext("2d");
+function frekansCal(hz,el){
+sesDurdur();
+actx=new(window.AudioContext||window.webkitAudioContext)();
+osc=actx.createOscillator();analyser=actx.createAnalyser();
+var g=actx.createGain();g.gain.value=.25;
+osc.type="sine";osc.frequency.value=hz;
+osc.connect(g);g.connect(analyser);analyser.connect(actx.destination);
+osc.start();
+document.querySelectorAll(".fbtn").forEach(function(b){b.classList.remove("on")});
+if(el)el.classList.add("on");
+ciz();
+}
+function sesDurdur(){
+if(osc){try{osc.stop()}catch(e){}osc=null}
+if(anim)cancelAnimationFrame(anim);
+document.querySelectorAll(".fbtn").forEach(function(b){b.classList.remove("on")});
+c.clearRect(0,0,cv.width,cv.height);
+}
+function ciz(){
+anim=requestAnimationFrame(ciz);
+var data=new Uint8Array(analyser.frequencyBinCount);
+analyser.getByteTimeDomainData(data);
+c.fillStyle="#020408";c.fillRect(0,0,cv.width,cv.height);
+c.lineWidth=3;c.strokeStyle="#00d2ff";c.beginPath();
+var slice=cv.width/data.length,x=0;
+for(var i=0;i<data.length;i++){
+var v=data[i]/128.0,y=v*cv.height/2;
+if(i===0)c.moveTo(x,y);else c.lineTo(x,y);x+=slice;
+}
+c.stroke();
+}
+var taps=[];
+function tapTempo(){
+var now=Date.now();
+if(taps.length>0&&now-taps[taps.length-1]>2500)taps=[];
+taps.push(now);
+if(taps.length>1){
+var diff=(taps[taps.length-1]-taps[0])/(taps.length-1);
+document.getElementById("bpmOut").innerText=Math.round(60000/diff)+" BPM";
+}
+}
+function bpmSifirla(){taps=[];document.getElementById("bpmOut").innerText="0 BPM"}
+document.addEventListener("keydown",function(e){if(e.code==="Space"&&document.activeElement.tagName!=="BUTTON"){e.preventDefault();tapTempo()}});
 </script>
 </body>
 </html>
