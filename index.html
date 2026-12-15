@@ -3,41 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Radyo Akın Tech | Ses &amp; Akustik Test Laboratuvarı</title>
-<meta name="description" content="Prod. Radyo Akın Akustik Laboratuvarı - Hoparlör sub-bass frekans testi, stereo kanal kontrolü ve canlı BPM ölçer.">
-<meta name="theme-color" content="#05080f">
+<title>Radyo Akın Tech | Profesyonel Ses &amp; Akustik Laboratuvarı</title>
+<meta name="description" content="Prod. Radyo Akın Ses Mühendisliği Laboratuvarı - 20Hz-20kHz Frekans Jeneratörü, Pembe Gürültü, Faz Testi, FFT Spektrum Analizörü ve BPM Delay Hesaplayıcı.">
+<meta name="theme-color" content="#04070d">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;scroll-behavior:smooth}
-body{background:#05080f;background-image:radial-gradient(circle at 15% 20%,rgba(0,210,255,.15),transparent 45%),radial-gradient(circle at 85% 80%,rgba(123,44,191,.18),transparent 45%);color:#fff;min-height:100vh;line-height:1.6}
-nav{position:sticky;top:0;z-index:100;background:rgba(5,8,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,210,255,.15);padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none}.logo span{color:#00d2ff}
-.nav-links{display:flex;gap:18px;align-items:center}.nav-links a{color:#b0c4de;text-decoration:none;font-size:.95rem;transition:.2s}.nav-links a:hover{color:#00d2ff}
-.mbtn{display:none;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.3);color:#fff;font-size:1.2rem;padding:4px 10px;border-radius:8px;cursor:pointer}
-.hero{max-width:960px;margin:0 auto;padding:55px 20px 35px;text-align:center}
-.badge{display:inline-block;background:linear-gradient(90deg,#00d2ff,#3a7bd5);color:#000;padding:5px 16px;border-radius:50px;font-size:.8rem;font-weight:800;margin-bottom:14px}
-h1{font-size:2.5rem;font-weight:800;margin-bottom:12px}.hero p{color:#9eb3c2;max-width:620px;margin:0 auto 24px}
-.btn{text-decoration:none;color:#fff;padding:12px 24px;border-radius:12px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;transition:.2s}
-.btn-p{background:linear-gradient(90deg,#00d2ff,#0072ff)}.btn-s{background:rgba(255,255,255,.07);border:1px solid rgba(0,210,255,.25)}.btn:hover{transform:translateY(-2px)}
-section{max-width:960px;margin:0 auto;padding:35px 20px}
-.stitle{font-size:1.65rem;margin-bottom:6px;text-align:center}.sdesc{color:#8fa8bd;text-align:center;margin-bottom:22px;font-size:.95rem}
-.box{background:rgba(255,255,255,.03);border:1px solid rgba(0,210,255,.2);border-radius:20px;padding:24px;text-align:center}
-canvas{width:100%;height:150px;background:#020408;border-radius:12px;border:1px solid rgba(0,210,255,.15);margin-bottom:16px;display:block}
-.pan-bar{display:flex;justify-content:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.pbtn{background:rgba(255,255,255,.05);border:1px solid rgba(0,210,255,.25);color:#b0c4de;padding:7px 14px;border-radius:9px;font-size:.84rem;font-weight:600;cursor:pointer;transition:.15s}
-.pbtn.active,.pbtn:hover{background:rgba(0,210,255,.22);border-color:#00d2ff;color:#fff}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
-.fbtn{background:#0c1424;border:1px solid rgba(0,210,255,.3);color:#fff;padding:16px 12px;border-radius:14px;font-weight:700;cursor:pointer;transition:.15s}
-.fbtn span{display:block;font-size:.78rem;color:#00d2ff;margin-top:4px;font-weight:500}
-.fbtn:hover,.fbtn.on{background:#00d2ff;color:#000;box-shadow:0 0 20px rgba(0,210,255,.4)}.fbtn:hover span,.fbtn.on span{color:#000}
-.bpm-val{font-size:3.2rem;font-weight:800;color:#00d2ff;margin:10px 0}
-.tap-btn{background:linear-gradient(135deg,#00d2ff,#7b2cbf);color:#fff;font-size:1.1rem;font-weight:800;padding:18px 36px;border-radius:16px;border:none;cursor:pointer;box-shadow:0 8px 25px rgba(0,210,255,.3);transition:.1s}
-.tap-btn:active{transform:scale(.94)}
-footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255,.07);color:#5c7080;font-size:.88rem;margin-top:30px}
-@media(max-width:650px){
-  h1{font-size:2rem}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;scroll-behavior:smooth}
+body{background:#04070d;background-image:radial-gradient(circle at 12% 18%,rgba(0,210,255,.14),transparent 42%),radial-gradient(circle at 88% 82%,rgba(123,44,191,.18),transparent 45%);color:#eef4fa;min-height:100vh;line-height:1.6}
+nav{position:sticky;top:0;z-index:100;background:rgba(4,7,13,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,210,255,.18);padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none;letter-spacing:.5px}.logo span{color:#00d2ff}
+.nav-links{display:flex;gap:18px;align-items:center}.nav-links a{color:#9eb6cc;text-decoration:none;font-size:.9rem;font-weight:600;transition:.2s}.nav-links a:hover{color:#00d2ff}
+.mbtn{display:none;background:rgba(0,210,255,.12);border:1px solid rgba(0,210,255,.35);color:#fff;font-size:1.2rem;padding:4px 10px;border-radius:8px;cursor:pointer}
+
+.hero{max-width:1020px;margin:0 auto;padding:50px 20px 30px;text-align:center}
+.badge{display:inline-block;background:linear-gradient(90deg,#00d2ff,#3a7bd5);color:#03060c;padding:5px 16px;border-radius:50px;font-size:.78rem;font-weight:800;letter-spacing:.6px;margin-bottom:14px}
+h1{font-size:2.45rem;font-weight:800;margin-bottom:10px}.hero p{color:#95adc2;max-width:660px;margin:0 auto 22px;font-size:.98rem}
+.btn{text-decoration:none;color:#fff;padding:11px 22px;border-radius:11px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;transition:.2s}
+.btn-p{background:linear-gradient(90deg,#00d2ff,#0072ff);box-shadow:0 6px 20px rgba(0,210,255,.25)}.btn-s{background:rgba(255,255,255,.06);border:1px solid rgba(0,210,255,.28)}.btn:hover{transform:translateY(-2px)}
+
+section{max-width:1020px;margin:0 auto;padding:30px 20px}
+.stitle{font-size:1.6rem;margin-bottom:6px;text-align:center}.sdesc{color:#88a2b8;text-align:center;margin-bottom:20px;font-size:.93rem}
+.box{background:rgba(10,16,28,.72);border:1px solid rgba(0,210,255,.22);border-radius:20px;padding:22px;box-shadow:0 12px 35px rgba(0,0,0,.45)}
+
+/* Spektrum Analizörü */
+.spec-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.hz-readout{font-family:monospace;font-size:1.35rem;font-weight:800;color:#00d2ff;background:rgba(0,210,255,.1);border:1px solid rgba(0,210,255,.3);padding:4px 14px;border-radius:9px}
+canvas{width:100%;height:170px;background:#020408;border-radius:13px;border:1px solid rgba(0,210,255,.2);margin-bottom:16px;display:block}
+
+/* Kontrol Barları */
+.ctrl-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.clabel{font-size:.76rem;font-weight:800;color:#6e8ba3;text-transform:uppercase;letter-spacing:.6px;margin-right:4px}
+.tbtn{background:rgba(255,255,255,.05);border:1px solid rgba(0,210,255,.24);color:#b8cde0;padding:7px 13px;border-radius:9px;font-size:.82rem;font-weight:600;cursor:pointer;transition:.15s}
+.tbtn.active,.tbtn:hover{background:rgba(0,210,255,.22);border-color:#00d2ff;color:#fff}
+.tbtn.warn.active{background:rgba(255,42,95,.25);border-color:#ff2a5f;color:#ff85a2}
+
+/* Sürekli Frekans & Ses Seviyesi Slider */
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.07);padding:14px;border-radius:14px;margin-bottom:16px;text-align:left}
+.sgroup label{display:flex;justify-content:space-between;font-size:.83rem;font-weight:700;color:#b8cde0;margin-bottom:6px}
+.sgroup label span{color:#00d2ff;font-family:monospace}
+.sgroup input[type="range"]{width:100%;accent-color:#00d2ff;cursor:pointer}
+
+/* Hazır Frekans Butonları */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.fbtn{background:#0b1322;border:1px solid rgba(0,210,255,.28);color:#fff;padding:14px 10px;border-radius:12px;font-weight:700;font-size:.9rem;cursor:pointer;transition:.15s}
+.fbtn span{display:block;font-size:.74rem;color:#00d2ff;margin-top:3px;font-weight:500}
+.fbtn:hover,.fbtn.on{background:#00d2ff;color:#03060c;box-shadow:0 0 18px rgba(0,210,255,.4)}.fbtn:hover span,.fbtn.on span{color:#03060c}
+.fbtn.stop-btn{border-color:#ff2a5f;background:rgba(255,42,95,.12)}.fbtn.stop-btn:hover{background:#ff2a5f;color:#fff}
+.fbtn.sweep-on{background:linear-gradient(90deg,#7b2cbf,#00d2ff);color:#fff;border-color:#fff}
+
+/* Kulak & İşitme Testi */
+.ear-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.ear-res{margin-top:14px;padding:12px;border-radius:11px;background:rgba(0,210,255,.08);border:1px solid rgba(0,210,255,.25);font-size:.9rem;color:#cfe6fa;min-height:46px;display:flex;align-items:center;justify-content:center}
+
+/* BPM & Stüdyo Delay Hesaplayıcı */
+.bpm-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:center}
+.bpm-left{text-align:center;padding:14px;background:rgba(0,0,0,.28);border-radius:16px;border:1px solid rgba(255,255,255,.06)}
+.bpm-val{font-size:3rem;font-weight:800;color:#00d2ff;line-height:1.1;margin:8px 0}
+.bpm-manual{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.bpm-manual input{width:95px;background:rgba(255,255,255,.07);border:1px solid rgba(0,210,255,.3);color:#fff;padding:7px 10px;border-radius:9px;text-align:center;font-weight:700;outline:none}
+.tap-btn{background:linear-gradient(135deg,#00d2ff,#7b2cbf);color:#fff;font-size:1.05rem;font-weight:800;padding:16px 28px;border-radius:14px;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,210,255,.28);transition:.1s;width:100%}
+.tap-btn:active{transform:scale(.95)}
+
+.delay-table{width:100%;border-collapse:collapse;font-size:.86rem;text-align:left}
+.delay-table th{color:#00d2ff;padding:9px 10px;border-bottom:1px solid rgba(0,210,255,.25);font-size:.78rem;text-transform:uppercase}
+.delay-table td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.06);color:#d8e6f3}
+.delay-table td strong{color:#fff;font-family:monospace;font-size:.95rem}
+
+footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255,.07);color:#5c7080;font-size:.86rem;margin-top:35px}
+@media(max-width:720px){
+  h1{font-size:1.95rem}
   .mbtn{display:block}
-  .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(5,8,15,.98);border-bottom:1px solid rgba(0,210,255,.25);flex-direction:column;padding:16px 5%;gap:12px}
+  .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(4,7,13,.98);border-bottom:1px solid rgba(0,210,255,.25);flex-direction:column;padding:16px 5%;gap:12px}
   .nav-links.open{display:flex}
+  .bpm-layout{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -46,64 +83,146 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid rgba(255,255,255
 <a href="#" class="logo">RADYO AKIN <span>TECH</span></a>
 <button class="mbtn" id="mBtn" aria-label="Menü">☰</button>
 <div class="nav-links" id="nLinks">
-<a href="#bass">Hoparlör &amp; Bas Testi</a>
-<a href="#bpm">BPM Ölçer</a>
+<a href="#lab">Frekans &amp; Faz Lab</a>
+<a href="#kulak">İşitme Testi</a>
+<a href="#bpm">BPM &amp; Delay Hesaplayıcı</a>
 <a href="https://radyoakin.studio">Stüdyo Portalı ↗</a>
 </div>
 </nav>
 
 <div class="hero">
-<span class="badge">İNTERAKTİF SES LABORATUVARI</span>
-<h1>AKUSTİK &amp; FREKANS TEST MERKEZİ</h1>
-<p>Kulaklık, stüdyo monitörü veya araç ses sisteminizi gerçek frekans dalgalarıyla test edin, stereo kanal ayrımını kontrol edin ve hassas BPM hızını ölçün.</p>
+<span class="badge">SES MÜHENDİSLİĞİ &amp; AKUSTİK LABORATUVARI</span>
+<h1>PROFESYONEL FREKANS &amp; SİNYAL TESTİ</h1>
+<p>Stüdyo monitörlerinizi, kulaklıklarınızı ve bas sistemlerinizi 20 Hz – 20 kHz sinyal jeneratörü, pembe gürültü (Pink Noise), faz kontrolü ve milisaniye bazlı BPM Delay hesaplayıcı ile kalibre edin.</p>
 <a href="https://radyoakin.studio" class="btn btn-p">🎧 Ana Stüdyo Portalı (radyoakin.studio)</a>
 </div>
 
-<section id="bass">
-<h2 class="stitle">🔊 Hoparlör, Stereo &amp; Sub-Bass Testi</h2>
-<p class="sdesc">Önce kanal yönünü seçin, ardından frekanslardan birine tıklayarak ses dalgasını canlı spektrumda izleyin.</p>
+<!-- 1. BÖLÜM: FREKANS JENERATÖRÜ, FAZ & SPEKTRUM ANALİZÖRÜ -->
+<section id="lab">
+<h2 class="stitle">🎛️ Sinyal Jeneratörü &amp; Canlı Spektrum Analizörü</h2>
+<p class="sdesc">Dalga formunu, stereo kanalını ve faz açısını seçerek ses sisteminizin tepkisini ölçün.</p>
 <div class="box">
-<canvas id="cv"></canvas>
 
-<div class="pan-bar">
-  <button class="pbtn" id="pan-left" onclick="kanalSec(-1,this)">⬅️ Sadece Sol (L)</button>
-  <button class="pbtn active" id="pan-center" onclick="kanalSec(0,this)">↔️ Stereo Merkez (L+R)</button>
-  <button class="pbtn" id="pan-right" onclick="kanalSec(1,this)">➡️ Sadece Sağ (R)</button>
-</div>
+  <div class="spec-head">
+    <div class="hz-readout" id="hzDisplay">BEKLEMEDE (0 Hz)</div>
+    <div style="display:flex;gap:6px">
+      <button class="tbtn active" id="vis-wave" onclick="visSec('wave',this)">〰️ Osiloskop</button>
+      <button class="tbtn" id="vis-bar" onclick="visSec('bar',this)">📊 FFT Spektrum</button>
+    </div>
+  </div>
 
-<div class="fgrid">
-<button class="fbtn" onclick="frekansCal(35,this)">35 Hz<span>Derin Sub-Bass</span></button>
-<button class="fbtn" onclick="frekansCal(65,this)">65 Hz<span>Darbuka &amp; Kick Bas</span></button>
-<button class="fbtn" onclick="frekansCal(120,this)">120 Hz<span>Punch &amp; Göğüs Bası</span></button>
-<button class="fbtn" onclick="frekansCal(440,this)">440 Hz<span>Stüdyo Referans (La)</span></button>
-<button class="fbtn" onclick="frekansCal(2500,this)">2.500 Hz<span>Vokal &amp; Mid Netliği</span></button>
-<button class="fbtn" onclick="frekansCal(8000,this)">8.000 Hz<span>Tiz &amp; Zil Parlaklığı</span></button>
-<button class="fbtn" onclick="frekansCal(14000,this)">14.000 Hz<span>Ultra Tiz &amp; Kulak Testi</span></button>
-<button class="fbtn" style="border-color:#ff2a5f;background:rgba(255,42,95,.12)" onclick="sesDurdur()">⏹ Sesi Durdur<span>Sustur</span></button>
-</div>
+  <canvas id="cv"></canvas>
+
+  <!-- Dalga Formu, Kanal ve Faz Kontrolleri -->
+  <div class="ctrl-row">
+    <span class="clabel">Dalga:</span>
+    <button class="tbtn active" onclick="waveSec('sine',this)">Sinüs (Saf)</button>
+    <button class="tbtn" onclick="waveSec('triangle',this)">Üçgen</button>
+    <button class="tbtn" onclick="waveSec('sawtooth',this)">Testere</button>
+    <button class="tbtn" onclick="waveSec('square',this)">Kare</button>
+    <button class="tbtn" onclick="pinkNoiseCal(this)">🌫️ Pembe Gürültü (Pink Noise)</button>
+  </div>
+
+  <div class="ctrl-row">
+    <span class="clabel">Kanal &amp; Faz:</span>
+    <button class="tbtn" onclick="kanalSec(-1,this)">⬅️ Sol (L)</button>
+    <button class="tbtn active" id="panCenterBtn" onclick="kanalSec(0,this)">↔️ Stereo (L+R)</button>
+    <button class="tbtn" onclick="kanalSec(1,this)">➡️ Sağ (R)</button>
+    <button class="tbtn warn" id="phaseBtn" onclick="fazToggle(this)">🔄 Faz Ters (180°)</button>
+  </div>
+
+  <!-- Sürekli Frekans & Ses Seviyesi Kaydırıcıları -->
+  <div class="sliders">
+    <div class="sgroup">
+      <label>Hassas Frekans Ayarı <span id="sliderHzVal">65 Hz</span></label>
+      <input type="range" id="hzSlider" min="20" max="16000" value="65" oninput="sliderFrekans(this.value)">
+    </div>
+    <div class="sgroup">
+      <label>Çıkış Kazancı (Gain) <span id="volVal">%25</span></label>
+      <input type="range" id="volSlider" min="1" max="80" value="25" oninput="sesSeviyesi(this.value)">
+    </div>
+  </div>
+
+  <!-- Hızlı Referans Frekansları -->
+  <div class="fgrid">
+    <button class="fbtn" onclick="frekansCal(28,this)">28 Hz<span>Ultra Sub-Bass</span></button>
+    <button class="fbtn" onclick="frekansCal(55,this)">55 Hz<span>808 &amp; Kulüp Bası</span></button>
+    <button class="fbtn" onclick="frekansCal(110,this)">110 Hz<span>Darbuka &amp; Kick</span></button>
+    <button class="fbtn" onclick="frekansCal(440,this)">440 Hz<span>Referans La (A4)</span></button>
+    <button class="fbtn" onclick="frekansCal(2500,this)">2.500 Hz<span>Vokal Varlık Alanı</span></button>
+    <button class="fbtn" onclick="frekansCal(10000,this)">10.000 Hz<span>Zil &amp; Hava Bandı</span></button>
+    <button class="fbtn" id="sweepBtn" onclick="sweepBaslat()">📈 Oto Sweep<span>20Hz → 15kHz Tara</span></button>
+    <button class="fbtn stop-btn" onclick="sesDurdur()">⏹ Sesi Durdur<span>Sinyali Kes</span></button>
+  </div>
 </div>
 </section>
 
+<!-- 2. BÖLÜM: KULAK & EKİPMAN ÜST FREKANS TESTİ -->
+<section id="kulak">
+<h2 class="stitle">🎧 Kulaklık &amp; İşitme Aralığı Testi</h2>
+<p class="sdesc">Sırasıyla yüksek frekanslara tıklayın; duyabildiğiniz en yüksek değer hem kulaklığınızın hem de işitme sınırınızı gösterir.</p>
+<div class="box">
+  <div class="ear-grid">
+    <button class="fbtn" onclick="isitmeTest(10000,'Her yaş ve standart kulaklık için net duyulur.',this)">10.000 Hz<span>Standart Tiz</span></button>
+    <button class="fbtn" onclick="isitmeTest(12000,'50 yaş altı sağlıklı işitme ve iyi kulaklık sınırı.',this)">12.000 Hz<span>50 Yaş Altı</span></button>
+    <button class="fbtn" onclick="isitmeTest(15000,'35 yaş altı keskin işitme ve stüdyo monitörü detay bandı.',this)">15.000 Hz<span>35 Yaş Altı</span></button>
+    <button class="fbtn" onclick="isitmeTest(17500,'25 yaş altı yüksek frekans hassasiyeti.',this)">17.500 Hz<span>25 Yaş Altı</span></button>
+    <button class="fbtn" onclick="isitmeTest(19000,'Sadece üst seviye referans kulaklıklar ve çok genç kulaklar duyabilir.',this)">19.000 Hz<span>Ultra Limit</span></button>
+    <button class="fbtn stop-btn" onclick="sesDurdur()">⏹ Durdur<span>Testi Bitir</span></button>
+  </div>
+  <div class="ear-res" id="earInfo">Test etmek için yukarıdaki frekanslardan birine tıklayın (Kulaklık önerilir).</div>
+</div>
+</section>
+
+<!-- 3. BÖLÜM: CANLI BPM & STÜDYO DELAY / REVERB HESAPLAYICI -->
 <section id="bpm">
-<h2 class="stitle">⏱️ Hassas Canlı BPM (Tempo) Ölçer</h2>
-<p class="sdesc">Dinlediğiniz şarkının ritmine göre butona tıklayın veya Boşluk tuşuna basın (Son 8 vuruş ortalaması).</p>
+<h2 class="stitle">⏱️ Canlı BPM Ölçer &amp; Stüdyo Delay Hesaplayıcı</h2>
+<p class="sdesc">Ritme göre dokunun (veya Boşluk tuşuna basın) ya da BPM girerek miksaj için milisaniye sürelerini görün.</p>
 <div class="box">
-<div class="bpm-val" id="bpmOut">0.0 BPM</div>
-<button class="tap-btn" onclick="tapTempo()">🥁 RİTİMLE TIKLA (TAP)</button>
-<div style="margin-top:12px"><button class="btn btn-s" onclick="bpmSifirla()">Sıfırla</button></div>
+  <div class="bpm-layout">
+    <div class="bpm-left">
+      <div style="font-size:.82rem;color:#8fa8bd;font-weight:700">ÖLÇÜLEN TEMPO</div>
+      <div class="bpm-val" id="bpmOut">120.0 BPM</div>
+      <button class="tap-btn" onclick="tapTempo()">🥁 RİTİMLE TIKLA (TAP)</button>
+      <div class="bpm-manual">
+        <input type="number" id="bpmInput" min="40" max="240" value="120" oninput="manuelBpm(this.value)" aria-label="BPM Gir">
+        <button class="tbtn" onclick="bpmSifirla()">Sıfırla</button>
+      </div>
+    </div>
+
+    <div>
+      <table class="delay-table">
+        <thead>
+          <tr>
+            <th>Nota Değeri</th>
+            <th>Düz (ms)</th>
+            <th>Noktalı / Dotted (ms)</th>
+            <th>Kullanım Alanı</th>
+          </tr>
+        </thead>
+        <tbody id="delayBody"></tbody>
+      </table>
+    </div>
+  </div>
 </div>
 </section>
 
-<footer>© 2026 Radyo Akın Tech — Prod. Radyo Akın Akustik Laboratuvarı</footer>
+<footer>© 2026 Radyo Akın Tech — Prod. Radyo Akın Ses Mühendisliği Laboratuvarı</footer>
 
 <script>
-var actx = null, osc = null, gainNode = null, panNode = null, analyser = null, anim = null;
+var actx = null, osc = null, noiseNode = null, gainNode = null, panNode = null, phaseNode = null, analyser = null;
+var anim = null, sweepAnim = null;
+var aktifWave = "sine";
 var aktifPan = 0;
+var fazTers = false;
+var aktifVis = "wave";
+var aktifVol = 0.25;
+
 var cv = document.getElementById("cv"), c = cv.getContext("2d");
 
 function canvasBoyutla(){
-  cv.width = cv.offsetWidth || 600;
-  cv.height = cv.offsetHeight || 150;
+  cv.width = cv.offsetWidth || 700;
+  cv.height = cv.offsetHeight || 170;
 }
 window.addEventListener("resize", canvasBoyutla);
 canvasBoyutla();
@@ -114,106 +233,279 @@ mBtn.addEventListener("click", function(){ nLinks.classList.toggle("open"); });
 document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
   anchor.addEventListener("click", function(e){
     var targetId = this.getAttribute("href");
-    if(targetId === "#"){
-      e.preventDefault();
-      window.scrollTo({top:0, behavior:"smooth"});
-      return;
-    }
+    if(targetId === "#"){ e.preventDefault(); window.scrollTo({top:0, behavior:"smooth"}); return; }
     var targetEl = document.querySelector(targetId);
-    if(targetEl){
-      e.preventDefault();
-      nLinks.classList.remove("open");
-      targetEl.scrollIntoView({behavior:"smooth"});
-    }
+    if(targetEl){ e.preventDefault(); nLinks.classList.remove("open"); targetEl.scrollIntoView({behavior:"smooth"}); }
   });
 });
 
-function kanalSec(val, el){
-  aktifPan = val;
-  document.querySelectorAll(".pbtn").forEach(function(b){ b.classList.remove("active"); });
-  el.classList.add("active");
-  if(panNode && actx){
-    panNode.pan.setValueAtTime(aktifPan, actx.currentTime);
-  }
-}
-
-function frekansCal(hz, el){
+function sesMotoruHazirla(){
   if(!actx) actx = new(window.AudioContext || window.webkitAudioContext)();
   if(actx.state === "suspended") actx.resume();
+}
 
-  if(osc){
-    try{ osc.stop(); }catch(e){}
-    osc = null;
-  }
-  if(anim) cancelAnimationFrame(anim);
+function aktifKaynakDurdur(){
+  if(sweepAnim){ cancelAnimationFrame(sweepAnim); sweepAnim = null; }
+  document.getElementById("sweepBtn").classList.remove("sweep-on");
+  if(osc){ try{ osc.stop(); osc.disconnect(); }catch(e){} osc = null; }
+  if(noiseNode){ try{ noiseNode.stop(); noiseNode.disconnect(); }catch(e){} noiseNode = null; }
+}
 
-  osc = actx.createOscillator();
+function zincirKur(kaynak){
+  var t = actx.currentTime;
   gainNode = actx.createGain();
+  gainNode.gain.setValueAtTime(0.001, t);
+  gainNode.gain.linearRampToValueAtTime(aktifVol, t + 0.04);
+
+  phaseNode = actx.createGain();
+  phaseNode.gain.setValueAtTime(fazTers ? -1 : 1, t);
+
   analyser = actx.createAnalyser();
   analyser.fftSize = 1024;
 
-  // Yumuşak giriş (hoparlör çıtlamasını önler)
-  var t = actx.currentTime;
-  gainNode.gain.setValueAtTime(0.001, t);
-  gainNode.gain.linearRampToValueAtTime(0.25, t + 0.05);
-
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(hz, t);
+  kaynak.connect(gainNode);
+  gainNode.connect(phaseNode);
 
   if(actx.createStereoPanner){
     panNode = actx.createStereoPanner();
     panNode.pan.setValueAtTime(aktifPan, t);
-    osc.connect(gainNode);
-    gainNode.connect(panNode);
+    phaseNode.connect(panNode);
     panNode.connect(analyser);
   }else{
-    osc.connect(gainNode);
-    gainNode.connect(analyser);
+    phaseNode.connect(analyser);
   }
   analyser.connect(actx.destination);
-  osc.start(t);
+  if(!anim) ciz();
+}
+
+function frekansCal(hz, el){
+  sesMotoruHazirla();
+  aktifKaynakDurdur();
+
+  var val = parseFloat(hz);
+  document.getElementById("hzSlider").value = Math.min(16000, Math.max(20, val));
+  document.getElementById("sliderHzVal").innerText = Math.round(val) + " Hz";
+  document.getElementById("hzDisplay").innerText = val.toLocaleString("tr-TR") + " Hz (" + aktifWave.toUpperCase() + ")";
+
+  osc = actx.createOscillator();
+  osc.type = aktifWave;
+  osc.frequency.setValueAtTime(val, actx.currentTime);
+  zincirKur(osc);
+  osc.start();
 
   document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.remove("on"); });
   if(el) el.classList.add("on");
-  ciz();
+}
+
+function sliderFrekans(val){
+  var hz = parseFloat(val);
+  document.getElementById("sliderHzVal").innerText = hz + " Hz";
+  if(osc && actx){
+    osc.frequency.setValueAtTime(hz, actx.currentTime);
+    document.getElementById("hzDisplay").innerText = hz.toLocaleString("tr-TR") + " Hz (" + aktifWave.toUpperCase() + ")";
+  }else{
+    frekansCal(hz, null);
+  }
+}
+
+function pinkNoiseCal(el){
+  sesMotoruHazirla();
+  aktifKaynakDurdur();
+
+  var bufferSize = actx.sampleRate * 2;
+  var buffer = actx.createBuffer(1, bufferSize, actx.sampleRate);
+  var out = buffer.getChannelData(0);
+  var b0=0, b1=0, b2=0, b3=0, b4=0, b5=0, b6=0;
+  for(var i = 0; i < bufferSize; i++){
+    var white = Math.random() * 2 - 1;
+    b0 = 0.99886 * b0 + white * 0.0555179;
+    b1 = 0.99332 * b1 + white * 0.0750759;
+    b2 = 0.96900 * b2 + white * 0.1538520;
+    b3 = 0.86650 * b3 + white * 0.3104856;
+    b4 = 0.55000 * b4 + white * 0.5329522;
+    b5 = -0.7616 * b5 - white * 0.0168980;
+    out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
+    b6 = white * 0.115926;
+  }
+
+  noiseNode = actx.createBufferSource();
+  noiseNode.buffer = buffer;
+  noiseNode.loop = true;
+  zincirKur(noiseNode);
+  noiseNode.start();
+
+  document.getElementById("hzDisplay").innerText = "PINK NOISE (KALİBRASYON)";
+  document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.remove("on"); });
+  document.querySelectorAll(".ctrl-row .tbtn").forEach(function(b){ b.classList.remove("active"); });
+  if(el) el.classList.add("active");
+}
+
+function sweepBaslat(){
+  sesMotoruHazirla();
+  aktifKaynakDurdur();
+
+  var btn = document.getElementById("sweepBtn");
+  document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.remove("on"); });
+  btn.classList.add("sweep-on");
+
+  osc = actx.createOscillator();
+  osc.type = "sine";
+  var startHz = 20, endHz = 15000, sure = 12;
+  var baslangic = actx.currentTime;
+  osc.frequency.setValueAtTime(startHz, baslangic);
+  osc.frequency.exponentialRampToValueAtTime(endHz, baslangic + sure);
+  zincirKur(osc);
+  osc.start(baslangic);
+
+  function takip(){
+    if(!osc) return;
+    var gecen = actx.currentTime - baslangic;
+    if(gecen >= sure){
+      sesDurdur();
+      return;
+    }
+    var anlikHz = Math.round(startHz * Math.pow(endHz / startHz, gecen / sure));
+    document.getElementById("hzDisplay").innerText = "SWEEP: " + anlikHz.toLocaleString("tr-TR") + " Hz";
+    document.getElementById("hzSlider").value = anlikHz;
+    document.getElementById("sliderHzVal").innerText = anlikHz + " Hz";
+    sweepAnim = requestAnimationFrame(takip);
+  }
+  takip();
 }
 
 function sesDurdur(){
-  if(osc && actx){
+  if(gainNode && actx){
     var t = actx.currentTime;
     try{
       gainNode.gain.setValueAtTime(gainNode.gain.value, t);
       gainNode.gain.linearRampToValueAtTime(0.0001, t + 0.04);
-      var oldOsc = osc;
-      setTimeout(function(){ try{ oldOsc.stop(); }catch(e){} }, 50);
     }catch(e){}
-    osc = null;
   }
-  if(anim) cancelAnimationFrame(anim);
-  document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.remove("on"); });
-  c.clearRect(0, 0, cv.width, cv.height);
+  setTimeout(function(){
+    aktifKaynakDurdur();
+    if(anim){ cancelAnimationFrame(anim); anim = null; }
+    document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.remove("on"); });
+    document.getElementById("hzDisplay").innerText = "BEKLEMEDE (0 Hz)";
+    c.clearRect(0, 0, cv.width, cv.height);
+  }, 45);
+}
+
+function waveSec(tip, el){
+  aktifWave = tip;
+  el.parentElement.querySelectorAll(".tbtn").forEach(function(b){ b.classList.remove("active"); });
+  el.classList.add("active");
+  if(osc && actx){
+    osc.type = tip;
+    var hz = Math.round(osc.frequency.value);
+    document.getElementById("hzDisplay").innerText = hz.toLocaleString("tr-TR") + " Hz (" + tip.toUpperCase() + ")";
+  }
+}
+
+function kanalSec(val, el){
+  aktifPan = val;
+  el.parentElement.querySelectorAll(".tbtn:not(.warn)").forEach(function(b){ b.classList.remove("active"); });
+  el.classList.add("active");
+  if(panNode && actx) panNode.pan.setValueAtTime(aktifPan, actx.currentTime);
+}
+
+function fazToggle(el){
+  fazTers = !fazTers;
+  el.classList.toggle("active", fazTers);
+  if(phaseNode && actx) phaseNode.gain.setValueAtTime(fazTers ? -1 : 1, actx.currentTime);
+}
+
+function sesSeviyesi(val){
+  aktifVol = parseInt(val, 10) / 100;
+  document.getElementById("volVal").innerText = "%" + val;
+  if(gainNode && actx) gainNode.gain.setValueAtTime(aktifVol, actx.currentTime);
+}
+
+function visSec(tip, el){
+  aktifVis = tip;
+  el.parentElement.querySelectorAll(".tbtn").forEach(function(b){ b.classList.remove("active"); });
+  el.classList.add("active");
+}
+
+function isitmeTest(hz, aciklama, el){
+  aktifWave = "sine";
+  frekansCal(hz, el);
+  document.getElementById("earInfo").innerHTML = "<strong>" + hz.toLocaleString("tr-TR") + " Hz:</strong>&nbsp;" + aciklama;
 }
 
 function ciz(){
   anim = requestAnimationFrame(ciz);
   if(!analyser) return;
-  var data = new Uint8Array(analyser.frequencyBinCount);
-  analyser.getByteTimeDomainData(data);
   c.fillStyle = "#020408";
   c.fillRect(0, 0, cv.width, cv.height);
-  c.lineWidth = 2.5;
-  c.strokeStyle = "#00d2ff";
+
+  // Arka plan ızgara çizgileri
+  c.strokeStyle = "rgba(0,210,255,0.07)";
+  c.lineWidth = 1;
   c.beginPath();
-  var slice = cv.width / data.length, x = 0;
-  for(var i = 0; i < data.length; i++){
-    var v = data[i] / 128.0, y = v * cv.height / 2;
-    if(i === 0) c.moveTo(x, y); else c.lineTo(x, y);
-    x += slice;
-  }
+  c.moveTo(0, cv.height / 2);
+  c.lineTo(cv.width, cv.height / 2);
   c.stroke();
+
+  if(aktifVis === "wave"){
+    var data = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteTimeDomainData(data);
+    c.lineWidth = 2.5;
+    c.strokeStyle = fazTers ? "#ff2a5f" : "#00d2ff";
+    c.beginPath();
+    var slice = cv.width / data.length, x = 0;
+    for(var i = 0; i < data.length; i++){
+      var v = data[i] / 128.0, y = v * cv.height / 2;
+      if(i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+      x += slice;
+    }
+    c.stroke();
+  }else{
+    var freqData = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(freqData);
+    var barCount = 64;
+    var barWidth = (cv.width / barCount) - 2;
+    for(var j = 0; j < barCount; j++){
+      var val = freqData[j * 4];
+      var barH = (val / 255) * (cv.height - 10);
+      var grad = c.createLinearGradient(0, cv.height, 0, cv.height - barH);
+      grad.addColorStop(0, "#7b2cbf");
+      grad.addColorStop(1, "#00d2ff");
+      c.fillStyle = grad;
+      c.fillRect(j * (barWidth + 2), cv.height - barH, barWidth, barH);
+    }
+  }
 }
 
+/* ==========================================
+   BPM & STÜDYO DELAY / REVERB HESAPLAYICI
+   ========================================== */
 var taps = [];
+function delayTablosuGuncelle(bpm){
+  var b = parseFloat(bpm);
+  if(!b || b <= 0) return;
+  var quarter = 60000 / b;
+  var satirlar = [
+    {ad:"1/2 (Yarım Nota)", ms:quarter * 2, not:"Uzun Reverb / Dub Echo"},
+    {ad:"1/4 (Çeyrek Vuruş)", ms:quarter, not:"Ana Vokal & Kick Senkronu"},
+    {ad:"1/8 (Sekizlik)", ms:quarter / 2, not:"Darbuka & Melodi Delay"},
+    {ad:"1/8 Noktalı (Dotted)", ms:(quarter / 2) * 1.5, not:"Slap House & Modern Pop Eko"},
+    {ad:"1/16 (Onaltılık)", ms:quarter / 4, not:"Kısa Oda & Slapback"}
+  ];
+  var html = "";
+  satirlar.forEach(function(s){
+    html += "<tr><td>" + s.ad + "</td><td><strong>" + s.ms.toFixed(1) + " ms</strong></td><td>" + (s.ms * 1.5).toFixed(1) + " ms</td><td style='color:#8fa8bd'>" + s.not + "</td></tr>";
+  });
+  document.getElementById("delayBody").innerHTML = html;
+}
+
+function manuelBpm(val){
+  var b = parseFloat(val);
+  if(b >= 40 && b <= 240){
+    document.getElementById("bpmOut").innerText = b.toFixed(1) + " BPM";
+    delayTablosuGuncelle(b);
+  }
+}
+
 function tapTempo(){
   var now = Date.now();
   if(taps.length > 0 && now - taps[taps.length - 1] > 2500) taps = [];
@@ -221,12 +513,24 @@ function tapTempo(){
   if(taps.length > 8) taps.shift();
   if(taps.length > 1){
     var diff = (taps[taps.length - 1] - taps[0]) / (taps.length - 1);
-    document.getElementById("bpmOut").innerText = (60000 / diff).toFixed(1) + " BPM";
+    var bpm = 60000 / diff;
+    document.getElementById("bpmOut").innerText = bpm.toFixed(1) + " BPM";
+    document.getElementById("bpmInput").value = Math.round(bpm);
+    delayTablosuGuncelle(bpm);
   }
 }
-function bpmSifirla(){ taps = []; document.getElementById("bpmOut").innerText = "0.0 BPM"; }
+
+function bpmSifirla(){
+  taps = [];
+  document.getElementById("bpmOut").innerText = "120.0 BPM";
+  document.getElementById("bpmInput").value = 120;
+  delayTablosuGuncelle(120);
+}
+
+delayTablosuGuncelle(120);
+
 document.addEventListener("keydown", function(e){
-  if(e.code === "Space" && document.activeElement.tagName !== "BUTTON"){
+  if(e.code === "Space" && document.activeElement.tagName !== "BUTTON" && document.activeElement.tagName !== "INPUT"){
     e.preventDefault();
     tapTempo();
   }
